@@ -1,0 +1,41 @@
+diff --git a/tests/test_task_foundry.py b/tests/test_task_foundry.py
+new file mode 100644
+index 0000000..49d760f
+--- /dev/null
++++ b/tests/test_task_foundry.py
+@@ -0,0 +1,35 @@
++import click
++from click.testing import CliRunner
++
++
++def test_primary_behavior():
++    @click.command()
++    def cli():
++        click.echo("out")
++        click.echo("err", err=True)
++        click.echo("last")
++
++    result = CliRunner().invoke(cli)
++    check(getattr(result, "output_lines", "line view is unavailable"), ["out", "err", "last"])
++
++
++def test_edge_case():
++    @click.command()
++    def cli():
++        click.echo("first\n\nlast", err=False)
++
++    @click.command()
++    def silent():
++        pass
++
++    runner = CliRunner()
++    view = getattr(runner.invoke(cli), "output_lines", "line view is unavailable")
++    empty = getattr(runner.invoke(silent), "output_lines", "line view is unavailable")
++    check([view, empty], [["first", "", "last"], []])
++
++import json
++
++def check(actual, expected):
++    if actual != expected:
++        detail = json.dumps({"expected": expected, "actual": actual}, default=repr)
++        raise AssertionError("FOUNDRY " + detail)

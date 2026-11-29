@@ -1,0 +1,40 @@
+diff --git a/tests/test_task_foundry.py b/tests/test_task_foundry.py
+new file mode 100644
+index 0000000..0078166
+--- /dev/null
++++ b/tests/test_task_foundry.py
+@@ -0,0 +1,34 @@
++import click
++from click.testing import CliRunner
++
++
++def invoke(choices, value, **kwargs):
++    try:
++        choice = click.Choice(choices, **kwargs)
++    except TypeError as error:
++        if "trim_whitespace" not in str(error):
++            raise
++        return "trim_whitespace is unavailable"
++
++    @click.command()
++    @click.option("--mode", type=choice)
++    def cli(mode):
++        click.echo(repr(mode))
++
++    result = CliRunner().invoke(cli, ["--mode", value])
++    return result.stdout.strip() if result.exit_code == 0 else result.stderr.strip()
++
++
++def test_primary_behavior():
++    check(invoke(["  Fast  "], " Fast ", trim_whitespace=True), "'  Fast  '")
++
++
++def test_edge_case():
++    check(invoke(["Read Only"], "\tREAD ONLY\t", trim_whitespace=True, case_sensitive=False), "'Read Only'")
++
++import json
++
++def check(actual, expected):
++    if actual != expected:
++        detail = json.dumps({"expected": expected, "actual": actual}, default=repr)
++        raise AssertionError("FOUNDRY " + detail)

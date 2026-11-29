@@ -1,0 +1,824 @@
+{
+  "version": 1,
+  "id": "sample-03-view",
+  "input": {
+    "pattern": "view",
+    "intent": "Expose the captured mixed output as lines while preserving interior empty lines."
+  },
+  "repository": "pallets/click",
+  "commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "model": "Task Foundry templates v1",
+  "mode": "sample",
+  "stage": "validated",
+  "attempts": [
+    {
+      "number": 1,
+      "results": {
+        "base": {
+          "variant": "base",
+          "tests": [
+            {
+              "id": "tests/test_testing.py::test_runner",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_echo_stdin_stream",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_echo_stdin_prompts",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_runner_with_stream",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_prompts",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_getchar",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_catch_exceptions",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_catch_exceptions_cli_runner",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_with_color",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_with_color_errors",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_with_color_but_pause_not_blocking",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_with_echo_via_pager",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_exit_code_and_output_from_sys_exit",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_env",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_stderr",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_args[None-bar\\n]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_args[args1-bar\\n]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_args[-bar\\n]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_args[args3-one two\\n]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_args[--foo \"one two\"-one two\\n]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_setting_prog_name_in_extra",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_command_standalone_mode_returns_value",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_file_stdin_attrs",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_isolated_runner",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_isolated_runner_custom_tempdir",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_tempdir_replacement_pattern",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_tempdir_isolation_is_thread_safe",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_isolation_stderr_errors",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_isolation_flushes_unflushed_stderr",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_pdb_uses_real_streams",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_pdb_explicit_streams_honored",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_pdb_init_restored_after_invoke",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_capture_invalid_mode",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_capture_fd_windows_error",
+              "status": "skip",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_capture_fd_os_write",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_capture_fd_stale_reference",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_capture_fd_logging_handler",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_capture_fd_faulthandler",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_capture_sys_fileno_raises",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_capture_fd_stderr_separation",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_capture_fd_nesting",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_capture_pytest_matrix[capsys-sys]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_capture_pytest_matrix[capsys-fd]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_capture_pytest_matrix[capfd-sys]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_capture_pytest_matrix[capfd-fd]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_task_foundry.py::test_primary_behavior",
+              "status": "fail",
+              "message": "AssertionError: FOUNDRY {\"expected\": [\"out\", \"err\", \"last\"], \"actual\": \"line view is unavailable\"}",
+              "expected": [
+                "out",
+                "err",
+                "last"
+              ],
+              "actual": "line view is unavailable",
+              "suite": "feature"
+            },
+            {
+              "id": "tests/test_task_foundry.py::test_edge_case",
+              "status": "fail",
+              "message": "AssertionError: FOUNDRY {\"expected\": [[\"first\", \"\", \"last\"], []], \"actual\": [\"line view is unavailable\", \"line view is unavailable\"]}",
+              "expected": [
+                [
+                  "first",
+                  "",
+                  "last"
+                ],
+                []
+              ],
+              "actual": [
+                "line view is unavailable",
+                "line view is unavailable"
+              ],
+              "suite": "feature"
+            }
+          ],
+          "logs": "[regression]\n.................................s...........                            [100%]\n44 passed, 1 skipped in 0.08s\n\n[feature]\nFF                                                                       [100%]\n=================================== FAILURES ===================================\n____________________________ test_primary_behavior _____________________________\ntests/test_task_foundry.py:13: in test_primary_behavior\n    check(getattr(result, \"output_lines\", \"line view is unavailable\"), [\"out\", \"err\", \"last\"])\ntests/test_task_foundry.py:35: in check\n    raise AssertionError(\"FOUNDRY \" + detail)\nE   AssertionError: FOUNDRY {\"expected\": [\"out\", \"err\", \"last\"], \"actual\": \"line view is unavailable\"}\n________________________________ test_edge_case ________________________________\ntests/test_task_foundry.py:28: in test_edge_case\n    check([view, empty], [[\"first\", \"\", \"last\"], []])\ntests/test_task_foundry.py:35: in check\n    raise AssertionError(\"FOUNDRY \" + detail)\nE   AssertionError: FOUNDRY {\"expected\": [[\"first\", \"\", \"last\"], []], \"actual\": [\"line view is unavailable\", \"line view is unavailable\"]}\n=========================== short test summary info ============================\nFAILED tests/test_task_foundry.py::test_primary_behavior - AssertionError: FO...\nFAILED tests/test_task_foundry.py::test_edge_case - AssertionError: FOUNDRY {...\n2 failed in 0.02s",
+          "durationMs": 530
+        },
+        "reference": {
+          "variant": "reference",
+          "tests": [
+            {
+              "id": "tests/test_testing.py::test_runner",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_echo_stdin_stream",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_echo_stdin_prompts",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_runner_with_stream",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_prompts",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_getchar",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_catch_exceptions",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_catch_exceptions_cli_runner",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_with_color",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_with_color_errors",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_with_color_but_pause_not_blocking",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_with_echo_via_pager",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_exit_code_and_output_from_sys_exit",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_env",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_stderr",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_args[None-bar\\n]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_args[args1-bar\\n]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_args[-bar\\n]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_args[args3-one two\\n]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_args[--foo \"one two\"-one two\\n]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_setting_prog_name_in_extra",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_command_standalone_mode_returns_value",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_file_stdin_attrs",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_isolated_runner",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_isolated_runner_custom_tempdir",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_tempdir_replacement_pattern",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_tempdir_isolation_is_thread_safe",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_isolation_stderr_errors",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_isolation_flushes_unflushed_stderr",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_pdb_uses_real_streams",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_pdb_explicit_streams_honored",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_pdb_init_restored_after_invoke",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_capture_invalid_mode",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_capture_fd_windows_error",
+              "status": "skip",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_capture_fd_os_write",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_capture_fd_stale_reference",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_capture_fd_logging_handler",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_capture_fd_faulthandler",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_capture_sys_fileno_raises",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_capture_fd_stderr_separation",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_capture_fd_nesting",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_capture_pytest_matrix[capsys-sys]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_capture_pytest_matrix[capsys-fd]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_capture_pytest_matrix[capfd-sys]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_capture_pytest_matrix[capfd-fd]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_task_foundry.py::test_primary_behavior",
+              "status": "pass",
+              "suite": "feature"
+            },
+            {
+              "id": "tests/test_task_foundry.py::test_edge_case",
+              "status": "pass",
+              "suite": "feature"
+            }
+          ],
+          "logs": "[regression]\n.................................s...........                            [100%]\n44 passed, 1 skipped in 0.08s\n\n[feature]\n..                                                                       [100%]\n2 passed in 0.01s",
+          "durationMs": 518
+        },
+        "mistake": {
+          "variant": "mistake",
+          "tests": [
+            {
+              "id": "tests/test_testing.py::test_runner",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_echo_stdin_stream",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_echo_stdin_prompts",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_runner_with_stream",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_prompts",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_getchar",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_catch_exceptions",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_catch_exceptions_cli_runner",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_with_color",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_with_color_errors",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_with_color_but_pause_not_blocking",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_with_echo_via_pager",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_exit_code_and_output_from_sys_exit",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_env",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_stderr",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_args[None-bar\\n]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_args[args1-bar\\n]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_args[-bar\\n]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_args[args3-one two\\n]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_args[--foo \"one two\"-one two\\n]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_setting_prog_name_in_extra",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_command_standalone_mode_returns_value",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_file_stdin_attrs",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_isolated_runner",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_isolated_runner_custom_tempdir",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_tempdir_replacement_pattern",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_tempdir_isolation_is_thread_safe",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_isolation_stderr_errors",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_isolation_flushes_unflushed_stderr",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_pdb_uses_real_streams",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_pdb_explicit_streams_honored",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_pdb_init_restored_after_invoke",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_capture_invalid_mode",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_capture_fd_windows_error",
+              "status": "skip",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_capture_fd_os_write",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_capture_fd_stale_reference",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_capture_fd_logging_handler",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_capture_fd_faulthandler",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_capture_sys_fileno_raises",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_capture_fd_stderr_separation",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_capture_fd_nesting",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_capture_pytest_matrix[capsys-sys]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_capture_pytest_matrix[capsys-fd]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_capture_pytest_matrix[capfd-sys]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_testing.py::test_capture_pytest_matrix[capfd-fd]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_task_foundry.py::test_primary_behavior",
+              "status": "pass",
+              "suite": "feature"
+            },
+            {
+              "id": "tests/test_task_foundry.py::test_edge_case",
+              "status": "fail",
+              "message": "AssertionError: FOUNDRY {\"expected\": [[\"first\", \"\", \"last\"], []], \"actual\": [[\"first\", \"last\"], []]}",
+              "expected": [
+                [
+                  "first",
+                  "",
+                  "last"
+                ],
+                []
+              ],
+              "actual": [
+                [
+                  "first",
+                  "last"
+                ],
+                []
+              ],
+              "suite": "feature"
+            }
+          ],
+          "logs": "[regression]\n.................................s...........                            [100%]\n44 passed, 1 skipped in 0.08s\n\n[feature]\n.F                                                                       [100%]\n=================================== FAILURES ===================================\n________________________________ test_edge_case ________________________________\ntests/test_task_foundry.py:28: in test_edge_case\n    check([view, empty], [[\"first\", \"\", \"last\"], []])\ntests/test_task_foundry.py:35: in check\n    raise AssertionError(\"FOUNDRY \" + detail)\nE   AssertionError: FOUNDRY {\"expected\": [[\"first\", \"\", \"last\"], []], \"actual\": [[\"first\", \"last\"], []]}\n=========================== short test summary info ============================\nFAILED tests/test_task_foundry.py::test_edge_case - AssertionError: FOUNDRY {...\n1 failed, 1 passed in 0.02s",
+          "durationMs": 529
+        }
+      },
+      "usage": [],
+      "task": {
+        "title": "Expose mixed terminal output as lines",
+        "summary": "Give callers a line-oriented view of mixed terminal output captured by CliRunner.",
+        "requirements": [
+          {
+            "id": "REQ-01",
+            "title": "Keep captured line order",
+            "description": "Add the Result.output_lines read-only property. Return a fresh list of lines from Result.output in captured order. Use str.splitlines() semantics and preserve the existing decoded stream properties.",
+            "kind": "behavior"
+          },
+          {
+            "id": "REQ-02",
+            "title": "Keep interior empty lines",
+            "description": "Preserve blank lines inside the selected stream, omit line endings, and avoid adding an extra line for a trailing newline. Return an empty list when the stream is empty.",
+            "kind": "edge"
+          }
+        ],
+        "checks": [
+          {
+            "name": "test_primary_behavior",
+            "title": "Keep captured line order",
+            "requirement": "REQ-01",
+            "baseline": "fail"
+          },
+          {
+            "name": "test_edge_case",
+            "title": "Keep interior empty lines",
+            "requirement": "REQ-02",
+            "baseline": "fail"
+          }
+        ],
+        "target": "test_edge_case",
+        "corrections": [],
+        "patches": {
+          "tests": "diff --git a/tests/test_task_foundry.py b/tests/test_task_foundry.py\nnew file mode 100644\nindex 0000000..49d760f\n--- /dev/null\n+++ b/tests/test_task_foundry.py\n@@ -0,0 +1,35 @@\n+import click\n+from click.testing import CliRunner\n+\n+\n+def test_primary_behavior():\n+    @click.command()\n+    def cli():\n+        click.echo(\"out\")\n+        click.echo(\"err\", err=True)\n+        click.echo(\"last\")\n+\n+    result = CliRunner().invoke(cli)\n+    check(getattr(result, \"output_lines\", \"line view is unavailable\"), [\"out\", \"err\", \"last\"])\n+\n+\n+def test_edge_case():\n+    @click.command()\n+    def cli():\n+        click.echo(\"first\\n\\nlast\", err=False)\n+\n+    @click.command()\n+    def silent():\n+        pass\n+\n+    runner = CliRunner()\n+    view = getattr(runner.invoke(cli), \"output_lines\", \"line view is unavailable\")\n+    empty = getattr(runner.invoke(silent), \"output_lines\", \"line view is unavailable\")\n+    check([view, empty], [[\"first\", \"\", \"last\"], []])\n+\n+import json\n+\n+def check(actual, expected):\n+    if actual != expected:\n+        detail = json.dumps({\"expected\": expected, \"actual\": actual}, default=repr)\n+        raise AssertionError(\"FOUNDRY \" + detail)\n",
+          "reference": "diff --git a/src/click/testing.py b/src/click/testing.py\nindex 58696e9..f1eb1c6 100644\n--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -291,6 +291,11 @@ class Result:\n             \"\\r\\n\", \"\\n\"\n         )\n \n+    @property\n+    def output_lines(self) -> list[str]:\n+        \"\"\"Return the captured mixed terminal output as a fresh list of lines.\"\"\"\n+        return self.output.splitlines()\n+\n     @property\n     def stdout(self) -> str:\n         \"\"\"The standard output as unicode string.\"\"\"\n",
+          "mistake": "diff --git a/src/click/testing.py b/src/click/testing.py\nindex 58696e9..c25cfff 100644\n--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -291,6 +291,11 @@ class Result:\n             \"\\r\\n\", \"\\n\"\n         )\n \n+    @property\n+    def output_lines(self) -> list[str]:\n+        \"\"\"Return the captured mixed terminal output as a fresh list of lines.\"\"\"\n+        return [line for line in self.output.splitlines() if line]\n+\n     @property\n     def stdout(self) -> str:\n         \"\"\"The standard output as unicode string.\"\"\"\n"
+        }
+      }
+    }
+  ],
+  "createdAt": "2026-11-29T17:54:08.739Z",
+  "updatedAt": "2026-11-29T17:54:10.379Z"
+}

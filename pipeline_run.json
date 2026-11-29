@@ -1,0 +1,35 @@
+{
+  "pipeline": "task-foundry/0.1.0",
+  "tasks": [
+    {
+      "instance_id": "pallets__click-trim-whitespace-in-choices-edd6f670",
+      "model": "Task Foundry templates v1",
+      "wall_seconds": 1.88,
+      "model_calls": 0,
+      "attempts": 1,
+      "n_input_tokens": 0,
+      "n_output_tokens": 0,
+      "n_cache_tokens": 0
+    },
+    {
+      "instance_id": "pallets__click-temporarily-replace-a-context-object-eeab3722",
+      "model": "Task Foundry templates v1",
+      "wall_seconds": 1.544,
+      "model_calls": 0,
+      "attempts": 1,
+      "n_input_tokens": 0,
+      "n_output_tokens": 0,
+      "n_cache_tokens": 0
+    },
+    {
+      "instance_id": "pallets__click-expose-mixed-terminal-output-as-lines-e8158e85",
+      "model": "Task Foundry templates v1",
+      "wall_seconds": 1.64,
+      "model_calls": 0,
+      "attempts": 1,
+      "n_input_tokens": 0,
+      "n_output_tokens": 0,
+      "n_cache_tokens": 0
+    }
+  ]
+}

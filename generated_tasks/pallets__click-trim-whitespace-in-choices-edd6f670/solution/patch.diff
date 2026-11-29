@@ -1,0 +1,31 @@
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..47059a0 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -373,10 +373,15 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+     case_sensitive: bool
+ 
+     def __init__(
+-        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True
++        self,
++        choices: cabc.Iterable[_ValueT_co],
++        case_sensitive: bool = True,
++        *,
++        trim_whitespace: bool = False,
+     ) -> None:
+         self.choices = tuple(choices)
+         self.case_sensitive = case_sensitive
++        self.trim_whitespace = trim_whitespace
+ 
+     def to_info_dict(self) -> ChoiceInfoDict[_ValueT_co]:
+         return {
+@@ -415,6 +420,9 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+         """
+         normed_value = choice.name if isinstance(choice, enum.Enum) else str(choice)
+ 
++        if self.trim_whitespace:
++            normed_value = normed_value.strip()
++
+         if ctx is not None and ctx.token_normalize_func is not None:
+             normed_value = ctx.token_normalize_func(normed_value)
+ 

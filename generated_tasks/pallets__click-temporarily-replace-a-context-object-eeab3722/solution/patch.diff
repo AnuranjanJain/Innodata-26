@@ -1,0 +1,21 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..e5a5b42 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -569,6 +569,16 @@ class Context:
+ 
+         return exit_result
+ 
++    @contextmanager
++    def use_object(self, obj: t.Any) -> cabc.Generator[Context]:
++        """Temporarily replace the object stored on this context."""
++        previous = self.obj
++        self.obj = obj
++        try:
++            yield self
++        finally:
++            self.obj = previous
++
+     @contextmanager
+     def scope(self, cleanup: bool = True) -> cabc.Generator[Context]:
+         """This helper method can be used with the context object to promote

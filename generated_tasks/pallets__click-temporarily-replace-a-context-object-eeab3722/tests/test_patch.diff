@@ -1,0 +1,46 @@
+diff --git a/tests/test_task_foundry.py b/tests/test_task_foundry.py
+new file mode 100644
+index 0000000..6eed1cc
+--- /dev/null
++++ b/tests/test_task_foundry.py
+@@ -0,0 +1,40 @@
++import click
++
++
++class ScopeError(Exception):
++    pass
++
++
++def test_primary_behavior():
++    ctx = click.Context(click.Command("sample"), obj="base")
++    use_object = getattr(ctx, "use_object", None)
++    actual = "use_object is unavailable"
++    if use_object:
++        with use_object("temporary") as entered:
++            actual = [entered is ctx, ctx.obj, click.get_current_context(silent=True) is None]
++        actual.append(ctx.obj)
++    check(actual, [True, "temporary", True, "base"])
++
++
++def test_edge_case():
++    ctx = click.Context(click.Command("sample"), obj="base")
++    use_object = getattr(ctx, "use_object", None)
++    actual = "use_object is unavailable"
++    if use_object:
++        actual = []
++        with use_object("outer"):
++            try:
++                with use_object(None):
++                    actual.append(ctx.obj)
++                    raise ScopeError
++            except ScopeError:
++                actual.extend(["propagated", ctx.obj])
++        actual.append(ctx.obj)
++    check(actual, [None, "propagated", "outer", "base"])
++
++import json
++
++def check(actual, expected):
++    if actual != expected:
++        detail = json.dumps({"expected": expected, "actual": actual}, default=repr)
++        raise AssertionError("FOUNDRY " + detail)

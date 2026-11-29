@@ -1,0 +1,1772 @@
+{
+  "version": 1,
+  "id": "sample-01-rule",
+  "input": {
+    "pattern": "rule",
+    "intent": "Allow Click choices to ignore surrounding whitespace when explicitly enabled."
+  },
+  "repository": "pallets/click",
+  "commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "model": "Task Foundry templates v1",
+  "mode": "sample",
+  "stage": "validated",
+  "attempts": [
+    {
+      "number": 1,
+      "results": {
+        "base": {
+          "variant": "base",
+          "tests": [
+            {
+              "id": "tests/test_types/test_Choice.py::test_choice_get_invalid_choice_message",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_basic_functionality",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_param_named_help[no-collision]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_param_named_help[argument]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_param_named_help[option]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_param_named_help[custom-flags]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_param_squatting_help_option_name",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_option_reusing_help_flag",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_repr",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_return_values",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_basic_group",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_group_commands_dict",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_group_from_list",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_string_option[args0-S:[no value]]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_string_option[args1-S:[42]]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_string_option[args2-Error: Option '--s' requires an argument.]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_string_option[args3-S:[]]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_string_option[args4-S:[\\u2603]]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_int_option[args0-I:[84]]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_int_option[args1-I:[46]]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_int_option[args2-Error: Invalid value for '--i': 'x' is not a valid integer.]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_uuid_option[args0-U:[ba122011-349f-423b-873b-9d6a79c688ab]]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_uuid_option[args1-U:[821592c1-c50e-4971-9cd6-e89dc6832f86]]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_uuid_option[args2-Error: Invalid value for '--u': 'x' is not a valid UUID.]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_float_option[args0-F:[42.0]]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_float_option[--f=23.5-F:[23.5]]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_float_option[--f=x-Error: Invalid value for '--f': 'x' is not a valid float.]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_switch[args0-True-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_switch[args1-False-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_switch[args2-None-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_switch[args3-Sentinel.UNSET-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_switch[args4-True-False]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_switch[args5-False-False]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_switch[args6-None-False]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_switch[args7-Sentinel.UNSET-False]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_switch[args8-True-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_switch[args9-False-False]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_switch[args10-None-None]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_switch[args11-Sentinel.UNSET-False]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_flag[True-args0-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_flag[True-args1-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_flag[False-args2-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_flag[False-args3-False]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_flag[None-args4-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_flag[None-args5-None]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_conversion[1-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_conversion[true-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_conversion[t-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_conversion[yes-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_conversion[y-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_conversion[on-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_conversion[0-False]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_conversion[false-False]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_conversion[f-False]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_conversion[no-False]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_conversion[n-False]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_conversion[off-False]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[True-args0-upper]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[True-args1-lower]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[False-args2-upper]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[False-args3-lower]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[None-args4-upper]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[None-args5-lower]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[Sentinel.UNSET-args6-upper]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[Sentinel.UNSET-args7-lower]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[True-args8-lower]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[True-args9-upper]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[upper-args10-upper]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[lower-args11-lower]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[uPPer-args12-uPPer]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[lOwEr-args13-lOwEr]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[ \\u1555( \\u141b )\\u1557 -args14- \\u1555( \\u141b )\\u1557 ]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[None-args15-None]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[Sentinel.UNSET-args16-None]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[True-args17-upper]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[False-args18-False]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[42-args19-42]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[12.3-args20-12.3]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_file_option",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_file_lazy_mode",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_path_option",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_choice_option",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_choice_argument",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_choice_argument_enum",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_choice_argument_custom_type",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_choice_argument_none",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_choice_argument_optional_metavar",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_datetime_argument_optional_metavar",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_datetime_option_default",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_datetime_option_custom",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_required_option",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_evaluation_order",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_hidden_option",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_hidden_command",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_hidden_group",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_summary_line",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_help_invalid_default",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_version_option_resolves_import_name_to_distribution",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_version_option_ambiguous_import_name_errors",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_version_option_unknown_package_errors",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_custom_version_option[args0]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_custom_version_option[args1]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_custom_version_option_receives_context",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_cast_multi_default[2-False-None-None]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_cast_multi_default[2-False-default1-expect1]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_cast_multi_default[None-True-None-expect2]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_cast_multi_default[None-True-default3-expect3]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_cast_multi_default[2-True-None-expect4]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_cast_multi_default[2-True-default5-expect5]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_cast_multi_default[-1-None-None-expect6]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_task_foundry.py::test_primary_behavior",
+              "status": "fail",
+              "message": "AssertionError: FOUNDRY {\"expected\": \"'  Fast  '\", \"actual\": \"trim_whitespace is unavailable\"}",
+              "expected": "'  Fast  '",
+              "actual": "trim_whitespace is unavailable",
+              "suite": "feature"
+            },
+            {
+              "id": "tests/test_task_foundry.py::test_edge_case",
+              "status": "fail",
+              "message": "AssertionError: FOUNDRY {\"expected\": \"'Read Only'\", \"actual\": \"trim_whitespace is unavailable\"}",
+              "expected": "'Read Only'",
+              "actual": "trim_whitespace is unavailable",
+              "suite": "feature"
+            }
+          ],
+          "logs": "[regression]\n........................................................................ [ 65%]\n......................................                                   [100%]\n110 passed in 0.15s\n\n[feature]\nFF                                                                       [100%]\n=================================== FAILURES ===================================\n____________________________ test_primary_behavior _____________________________\ntests/test_task_foundry.py:23: in test_primary_behavior\n    check(invoke([\"  Fast  \"], \" Fast \", trim_whitespace=True), \"'  Fast  '\")\ntests/test_task_foundry.py:34: in check\n    raise AssertionError(\"FOUNDRY \" + detail)\nE   AssertionError: FOUNDRY {\"expected\": \"'  Fast  '\", \"actual\": \"trim_whitespace is unavailable\"}\n________________________________ test_edge_case ________________________________\ntests/test_task_foundry.py:27: in test_edge_case\n    check(invoke([\"Read Only\"], \"\\tREAD ONLY\\t\", trim_whitespace=True, case_sensitive=False), \"'Read Only'\")\ntests/test_task_foundry.py:34: in check\n    raise AssertionError(\"FOUNDRY \" + detail)\nE   AssertionError: FOUNDRY {\"expected\": \"'Read Only'\", \"actual\": \"trim_whitespace is unavailable\"}\n=========================== short test summary info ============================\nFAILED tests/test_task_foundry.py::test_primary_behavior - AssertionError: FO...\nFAILED tests/test_task_foundry.py::test_edge_case - AssertionError: FOUNDRY {...\n2 failed in 0.02s",
+          "durationMs": 610
+        },
+        "reference": {
+          "variant": "reference",
+          "tests": [
+            {
+              "id": "tests/test_types/test_Choice.py::test_choice_get_invalid_choice_message",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_basic_functionality",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_param_named_help[no-collision]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_param_named_help[argument]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_param_named_help[option]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_param_named_help[custom-flags]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_param_squatting_help_option_name",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_option_reusing_help_flag",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_repr",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_return_values",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_basic_group",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_group_commands_dict",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_group_from_list",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_string_option[args0-S:[no value]]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_string_option[args1-S:[42]]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_string_option[args2-Error: Option '--s' requires an argument.]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_string_option[args3-S:[]]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_string_option[args4-S:[\\u2603]]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_int_option[args0-I:[84]]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_int_option[args1-I:[46]]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_int_option[args2-Error: Invalid value for '--i': 'x' is not a valid integer.]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_uuid_option[args0-U:[ba122011-349f-423b-873b-9d6a79c688ab]]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_uuid_option[args1-U:[821592c1-c50e-4971-9cd6-e89dc6832f86]]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_uuid_option[args2-Error: Invalid value for '--u': 'x' is not a valid UUID.]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_float_option[args0-F:[42.0]]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_float_option[--f=23.5-F:[23.5]]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_float_option[--f=x-Error: Invalid value for '--f': 'x' is not a valid float.]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_switch[args0-True-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_switch[args1-False-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_switch[args2-None-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_switch[args3-Sentinel.UNSET-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_switch[args4-True-False]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_switch[args5-False-False]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_switch[args6-None-False]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_switch[args7-Sentinel.UNSET-False]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_switch[args8-True-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_switch[args9-False-False]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_switch[args10-None-None]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_switch[args11-Sentinel.UNSET-False]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_flag[True-args0-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_flag[True-args1-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_flag[False-args2-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_flag[False-args3-False]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_flag[None-args4-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_flag[None-args5-None]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_conversion[1-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_conversion[true-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_conversion[t-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_conversion[yes-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_conversion[y-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_conversion[on-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_conversion[0-False]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_conversion[false-False]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_conversion[f-False]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_conversion[no-False]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_conversion[n-False]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_conversion[off-False]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[True-args0-upper]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[True-args1-lower]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[False-args2-upper]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[False-args3-lower]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[None-args4-upper]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[None-args5-lower]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[Sentinel.UNSET-args6-upper]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[Sentinel.UNSET-args7-lower]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[True-args8-lower]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[True-args9-upper]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[upper-args10-upper]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[lower-args11-lower]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[uPPer-args12-uPPer]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[lOwEr-args13-lOwEr]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[ \\u1555( \\u141b )\\u1557 -args14- \\u1555( \\u141b )\\u1557 ]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[None-args15-None]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[Sentinel.UNSET-args16-None]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[True-args17-upper]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[False-args18-False]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[42-args19-42]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[12.3-args20-12.3]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_file_option",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_file_lazy_mode",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_path_option",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_choice_option",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_choice_argument",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_choice_argument_enum",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_choice_argument_custom_type",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_choice_argument_none",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_choice_argument_optional_metavar",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_datetime_argument_optional_metavar",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_datetime_option_default",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_datetime_option_custom",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_required_option",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_evaluation_order",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_hidden_option",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_hidden_command",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_hidden_group",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_summary_line",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_help_invalid_default",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_version_option_resolves_import_name_to_distribution",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_version_option_ambiguous_import_name_errors",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_version_option_unknown_package_errors",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_custom_version_option[args0]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_custom_version_option[args1]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_custom_version_option_receives_context",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_cast_multi_default[2-False-None-None]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_cast_multi_default[2-False-default1-expect1]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_cast_multi_default[None-True-None-expect2]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_cast_multi_default[None-True-default3-expect3]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_cast_multi_default[2-True-None-expect4]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_cast_multi_default[2-True-default5-expect5]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_cast_multi_default[-1-None-None-expect6]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_task_foundry.py::test_primary_behavior",
+              "status": "pass",
+              "suite": "feature"
+            },
+            {
+              "id": "tests/test_task_foundry.py::test_edge_case",
+              "status": "pass",
+              "suite": "feature"
+            }
+          ],
+          "logs": "[regression]\n........................................................................ [ 65%]\n......................................                                   [100%]\n110 passed in 0.14s\n\n[feature]\n..                                                                       [100%]\n2 passed in 0.01s",
+          "durationMs": 591
+        },
+        "mistake": {
+          "variant": "mistake",
+          "tests": [
+            {
+              "id": "tests/test_types/test_Choice.py::test_choice_get_invalid_choice_message",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_basic_functionality",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_param_named_help[no-collision]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_param_named_help[argument]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_param_named_help[option]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_param_named_help[custom-flags]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_param_squatting_help_option_name",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_option_reusing_help_flag",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_repr",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_return_values",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_basic_group",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_group_commands_dict",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_group_from_list",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_string_option[args0-S:[no value]]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_string_option[args1-S:[42]]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_string_option[args2-Error: Option '--s' requires an argument.]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_string_option[args3-S:[]]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_string_option[args4-S:[\\u2603]]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_int_option[args0-I:[84]]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_int_option[args1-I:[46]]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_int_option[args2-Error: Invalid value for '--i': 'x' is not a valid integer.]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_uuid_option[args0-U:[ba122011-349f-423b-873b-9d6a79c688ab]]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_uuid_option[args1-U:[821592c1-c50e-4971-9cd6-e89dc6832f86]]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_uuid_option[args2-Error: Invalid value for '--u': 'x' is not a valid UUID.]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_float_option[args0-F:[42.0]]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_float_option[--f=23.5-F:[23.5]]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_float_option[--f=x-Error: Invalid value for '--f': 'x' is not a valid float.]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_switch[args0-True-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_switch[args1-False-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_switch[args2-None-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_switch[args3-Sentinel.UNSET-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_switch[args4-True-False]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_switch[args5-False-False]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_switch[args6-None-False]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_switch[args7-Sentinel.UNSET-False]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_switch[args8-True-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_switch[args9-False-False]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_switch[args10-None-None]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_switch[args11-Sentinel.UNSET-False]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_flag[True-args0-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_flag[True-args1-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_flag[False-args2-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_flag[False-args3-False]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_flag[None-args4-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_flag[None-args5-None]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_conversion[1-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_conversion[true-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_conversion[t-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_conversion[yes-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_conversion[y-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_conversion[on-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_conversion[0-False]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_conversion[false-False]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_conversion[f-False]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_conversion[no-False]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_conversion[n-False]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_boolean_conversion[off-False]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[True-args0-upper]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[True-args1-lower]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[False-args2-upper]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[False-args3-lower]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[None-args4-upper]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[None-args5-lower]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[Sentinel.UNSET-args6-upper]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[Sentinel.UNSET-args7-lower]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[True-args8-lower]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[True-args9-upper]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[upper-args10-upper]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[lower-args11-lower]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[uPPer-args12-uPPer]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[lOwEr-args13-lOwEr]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[ \\u1555( \\u141b )\\u1557 -args14- \\u1555( \\u141b )\\u1557 ]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[None-args15-None]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[Sentinel.UNSET-args16-None]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[True-args17-upper]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[False-args18-False]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[42-args19-42]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_flag_value_dual_options[12.3-args20-12.3]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_file_option",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_file_lazy_mode",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_path_option",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_choice_option",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_choice_argument",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_choice_argument_enum",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_choice_argument_custom_type",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_choice_argument_none",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_choice_argument_optional_metavar",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_datetime_argument_optional_metavar",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_datetime_option_default",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_datetime_option_custom",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_required_option",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_evaluation_order",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_hidden_option",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_hidden_command",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_hidden_group",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_summary_line",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_help_invalid_default",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_version_option_resolves_import_name_to_distribution",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_version_option_ambiguous_import_name_errors",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_version_option_unknown_package_errors",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_custom_version_option[args0]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_custom_version_option[args1]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_custom_version_option_receives_context",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_cast_multi_default[2-False-None-None]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_cast_multi_default[2-False-default1-expect1]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_cast_multi_default[None-True-None-expect2]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_cast_multi_default[None-True-default3-expect3]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_cast_multi_default[2-True-None-expect4]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_cast_multi_default[2-True-default5-expect5]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_basic.py::test_cast_multi_default[-1-None-None-expect6]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_task_foundry.py::test_primary_behavior",
+              "status": "pass",
+              "suite": "feature"
+            },
+            {
+              "id": "tests/test_task_foundry.py::test_edge_case",
+              "status": "fail",
+              "message": "AssertionError: FOUNDRY {\"expected\": \"'Read Only'\", \"actual\": \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Invalid value for '--mode': '\\\\tREAD ONLY\\\\t' is not 'read only'.\"}",
+              "expected": "'Read Only'",
+              "actual": "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Invalid value for '--mode': '\\tREAD ONLY\\t' is not 'read only'.",
+              "suite": "feature"
+            }
+          ],
+          "logs": "[regression]\n........................................................................ [ 65%]\n......................................                                   [100%]\n110 passed in 0.14s\n\n[feature]\n.F                                                                       [100%]\n=================================== FAILURES ===================================\n________________________________ test_edge_case ________________________________\ntests/test_task_foundry.py:27: in test_edge_case\n    check(invoke([\"Read Only\"], \"\\tREAD ONLY\\t\", trim_whitespace=True, case_sensitive=False), \"'Read Only'\")\ntests/test_task_foundry.py:34: in check\n    raise AssertionError(\"FOUNDRY \" + detail)\nE   AssertionError: FOUNDRY {\"expected\": \"'Read Only'\", \"actual\": \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Invalid value for '--mode': '\\\\tREAD ONLY\\\\t' is not 'read only'.\"}\n=========================== short test summary info ============================\nFAILED tests/test_task_foundry.py::test_edge_case - AssertionError: FOUNDRY {...\n1 failed, 1 passed in 0.02s",
+          "durationMs": 609
+        }
+      },
+      "usage": [],
+      "task": {
+        "title": "Trim whitespace in choices",
+        "summary": "Let command authors opt into whitespace-tolerant choice matching while preserving original values.",
+        "requirements": [
+          {
+            "id": "REQ-01",
+            "title": "Trim only when enabled",
+            "description": "Add a keyword-only trim_whitespace flag to click.Choice, defaulting to False. When enabled, strip surrounding whitespace from inputs and declared choice labels before the existing context normalization and case folding. Return the original choice value.",
+            "kind": "behavior"
+          },
+          {
+            "id": "REQ-02",
+            "title": "Preserve whitespace inside a choice",
+            "description": "Trim spaces and tabs around a choice without removing spaces or tabs inside it. Combine trimming with case_sensitive=False. Existing matching stays unchanged with the flag disabled.",
+            "kind": "edge"
+          }
+        ],
+        "checks": [
+          {
+            "name": "test_primary_behavior",
+            "title": "Trim only when enabled",
+            "requirement": "REQ-01",
+            "baseline": "fail"
+          },
+          {
+            "name": "test_edge_case",
+            "title": "Preserve whitespace inside a choice",
+            "requirement": "REQ-02",
+            "baseline": "fail"
+          }
+        ],
+        "target": "test_edge_case",
+        "corrections": [],
+        "patches": {
+          "tests": "diff --git a/tests/test_task_foundry.py b/tests/test_task_foundry.py\nnew file mode 100644\nindex 0000000..0078166\n--- /dev/null\n+++ b/tests/test_task_foundry.py\n@@ -0,0 +1,34 @@\n+import click\n+from click.testing import CliRunner\n+\n+\n+def invoke(choices, value, **kwargs):\n+    try:\n+        choice = click.Choice(choices, **kwargs)\n+    except TypeError as error:\n+        if \"trim_whitespace\" not in str(error):\n+            raise\n+        return \"trim_whitespace is unavailable\"\n+\n+    @click.command()\n+    @click.option(\"--mode\", type=choice)\n+    def cli(mode):\n+        click.echo(repr(mode))\n+\n+    result = CliRunner().invoke(cli, [\"--mode\", value])\n+    return result.stdout.strip() if result.exit_code == 0 else result.stderr.strip()\n+\n+\n+def test_primary_behavior():\n+    check(invoke([\"  Fast  \"], \" Fast \", trim_whitespace=True), \"'  Fast  '\")\n+\n+\n+def test_edge_case():\n+    check(invoke([\"Read Only\"], \"\\tREAD ONLY\\t\", trim_whitespace=True, case_sensitive=False), \"'Read Only'\")\n+\n+import json\n+\n+def check(actual, expected):\n+    if actual != expected:\n+        detail = json.dumps({\"expected\": expected, \"actual\": actual}, default=repr)\n+        raise AssertionError(\"FOUNDRY \" + detail)\n",
+          "reference": "diff --git a/src/click/types.py b/src/click/types.py\nindex b6e98a9..47059a0 100644\n--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -373,10 +373,15 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):\n     case_sensitive: bool\n \n     def __init__(\n-        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True\n+        self,\n+        choices: cabc.Iterable[_ValueT_co],\n+        case_sensitive: bool = True,\n+        *,\n+        trim_whitespace: bool = False,\n     ) -> None:\n         self.choices = tuple(choices)\n         self.case_sensitive = case_sensitive\n+        self.trim_whitespace = trim_whitespace\n \n     def to_info_dict(self) -> ChoiceInfoDict[_ValueT_co]:\n         return {\n@@ -415,6 +420,9 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):\n         \"\"\"\n         normed_value = choice.name if isinstance(choice, enum.Enum) else str(choice)\n \n+        if self.trim_whitespace:\n+            normed_value = normed_value.strip()\n+\n         if ctx is not None and ctx.token_normalize_func is not None:\n             normed_value = ctx.token_normalize_func(normed_value)\n \n",
+          "mistake": "diff --git a/src/click/types.py b/src/click/types.py\nindex b6e98a9..bba4f50 100644\n--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -373,10 +373,15 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):\n     case_sensitive: bool\n \n     def __init__(\n-        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True\n+        self,\n+        choices: cabc.Iterable[_ValueT_co],\n+        case_sensitive: bool = True,\n+        *,\n+        trim_whitespace: bool = False,\n     ) -> None:\n         self.choices = tuple(choices)\n         self.case_sensitive = case_sensitive\n+        self.trim_whitespace = trim_whitespace\n \n     def to_info_dict(self) -> ChoiceInfoDict[_ValueT_co]:\n         return {\n@@ -415,6 +420,9 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):\n         \"\"\"\n         normed_value = choice.name if isinstance(choice, enum.Enum) else str(choice)\n \n+        if self.trim_whitespace:\n+            normed_value = normed_value.strip(\" \")\n+\n         if ctx is not None and ctx.token_normalize_func is not None:\n             normed_value = ctx.token_normalize_func(normed_value)\n \n"
+        }
+      }
+    }
+  ],
+  "createdAt": "2026-11-29T17:54:05.309Z",
+  "updatedAt": "2026-11-29T17:54:07.189Z"
+}

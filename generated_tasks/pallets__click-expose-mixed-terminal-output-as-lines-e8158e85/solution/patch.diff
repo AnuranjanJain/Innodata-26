@@ -1,0 +1,16 @@
+diff --git a/src/click/testing.py b/src/click/testing.py
+index 58696e9..f1eb1c6 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -291,6 +291,11 @@ class Result:
+             "\r\n", "\n"
+         )
+ 
++    @property
++    def output_lines(self) -> list[str]:
++        """Return the captured mixed terminal output as a fresh list of lines."""
++        return self.output.splitlines()
++
+     @property
+     def stdout(self) -> str:
+         """The standard output as unicode string."""

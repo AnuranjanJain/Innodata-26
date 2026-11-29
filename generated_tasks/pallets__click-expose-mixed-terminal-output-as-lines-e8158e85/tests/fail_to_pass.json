@@ -1,0 +1,4 @@
+[
+  "tests/test_task_foundry.py::test_primary_behavior",
+  "tests/test_task_foundry.py::test_edge_case"
+]
