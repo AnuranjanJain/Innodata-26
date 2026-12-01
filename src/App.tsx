@@ -1,368 +1,412 @@
-import { useEffect, useRef, useState } from "react";
-import type { FormEvent, KeyboardEvent, ReactNode } from "react";
+import { useEffect, useState } from "react";
+import type { FormEvent } from "react";
 import {
-  AlertTriangle, ArrowDownToLine, Braces, Check, CheckCircle2, ChevronDown, ChevronRight, Circle,
-  CircleX, CodeXml, FileCode2, FlaskConical, GitCommitHorizontal, GitFork, Layers2, ListChecks,
-  Menu, Plus, RefreshCw, ScrollText, SlidersHorizontal, SquareTerminal, X,
+  Activity, AlertTriangle, Clipboard, CircleCheck, Command, FileStack, GitFork, History, LayoutDashboard, Layers2, LoaderCircle,
+  Menu, Plus, Search, Terminal, X,
 } from "lucide-react";
-import { checkId, patterns, stageLabels, variants } from "../shared/contracts.ts";
-import type { Attempt, Input, Pattern, Run, RunSummary, TestResult, Variant } from "../shared/contracts.ts";
+import { patterns, stageLabels, variants } from "../shared/contracts.ts";
+import type { Input, Pattern, Run, RunSummary, Variant, WorkspaceConfig } from "../shared/contracts.ts";
+import Review from "./Review.tsx";
+import TerminalView from "./Terminal.tsx";
+import Workbench, { FoundryMark } from "./Workbench.tsx";
+import { finished, Modal, modeLabels, patternIcons, RunStatus } from "./ui.tsx";
 
-const keys = Object.keys(variants) as Variant[];
-const patternIcons = { rule: SlidersHorizontal, transition: GitFork, view: Layers2 };
+type Location = { screen: "home" | "review" | "history" | "terminal"; id: string; variant: Variant; attempt?: number };
+const setupCommands = [
+  "git clone https://github.com/AnuranjanJain/Innodata-26.git",
+  "cd Innodata-26",
+  "npm ci",
+  "mkdir -p .foundry",
+  "git clone --depth 1 --branch 8.5.1 https://github.com/pallets/click.git .foundry/click",
+  "python3.12 -m venv .venv",
+  ".venv/bin/python -m pip install -r harness/requirements.txt",
+  "npm run dev",
+].join("\n");
 const prompts: Record<Pattern, string> = {
   rule: "Allow Choice to trim whitespace before matching.",
   transition: "Temporarily replace a context object in a scope.",
   view: "Expose captured stderr as lines, preserving empty lines.",
 };
-const finished = (stage: Run["stage"]) => stage === "failed" || stage === "validated";
-const show = (value: unknown) => JSON.stringify(value, null, 2) ?? "—";
+
+function readLocation(): Location {
+  const query = new URLSearchParams(window.location.search);
+  const variant = query.get("variant");
+  const view = query.get("view");
+  const id = query.get("run") ?? "";
+  const attempt = Number(query.get("attempt"));
+  return {
+    screen: view === "history" || view === "terminal" || view === "review" ? view : id ? "review" : "home",
+    id,
+    variant: variant && Object.hasOwn(variants, variant) ? variant as Variant : "mistake",
+    attempt: Number.isSafeInteger(attempt) && attempt > 0 ? attempt : undefined,
+  };
+}
 
 async function api<T>(path: string, data?: unknown): Promise<T> {
   const response = await fetch("/api/" + path, data === undefined ? undefined : {
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data),
   });
-  const value = await response.json();
-  if (!response.ok) throw new Error(value.error ?? "The local service could not complete the request.");
+  const value = await response.json().catch(() => null);
+  if (!response.ok || value === null) throw new Error(value?.error ?? "The local runner could not complete the request.");
   return value as T;
 }
 
-function Modal({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
-  const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    const dialog = ref.current!;
-    dialog.showModal();
-    return () => dialog.close();
-  }, []);
-  return (
-    <dialog className="modal foundry-modal" ref={ref} aria-label={title} onCancel={onClose}
-      onClick={(event) => { if (event.target === ref.current) onClose(); }}>
-      <div className="modal-box">
-        <div className="modal-heading"><h2>{title}</h2><button className="icon-btn" aria-label="Close dialog" onClick={onClose}><X size={19} /></button></div>
-        {children}
+function matches(run: RunSummary, query: string) {
+  const term = query.trim().toLowerCase();
+  return [run.title, run.input.intent, patterns[run.input.pattern].label, modeLabels[run.mode], stageLabels[run.stage], run.id]
+    .some((field) => field.toLowerCase().includes(term));
+}
+
+const runDates = new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+
+function HistoryView({ runs, onOpen, loading }: { runs: RunSummary[]; onOpen: (id: string) => void; loading: boolean }) {
+  const [query, setQuery] = useState("");
+  const [filter, setFilter] = useState("all");
+  const shown = [...runs].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).filter((run) => matches(run, query) &&
+    (filter === "all" || (filter === "active" ? !finished(run.stage) : run.stage === filter)));
+  return <section className="history-view enter" aria-labelledby="history-title">
+    <header className="review-header"><h1 id="history-title">Run history</h1><p>Find a generated task, inspect its results, or replay a validated run.</p></header>
+    <div className="history-metrics">
+      <div><FileStack size={19} /><span>All runs</span><strong>{runs.length}</strong></div>
+      <div><CircleCheck size={19} /><span>Validated</span><strong>{runs.filter((run) => run.stage === "validated").length}</strong></div>
+      <div><Activity size={19} /><span>In progress</span><strong>{runs.filter((run) => !finished(run.stage)).length}</strong></div>
+    </div>
+    <div className="review-card history-card">
+      <div className="history-tools">
+        <label className="search-field"><Search size={17} /><input type="search" aria-label="Filter run history" placeholder="Filter runs…" value={query} onChange={(event) => setQuery(event.target.value)} /></label>
+        <select value={filter} aria-label="Run status" onChange={(event) => setFilter(event.target.value)}>
+          <option value="all">All statuses</option><option value="validated">Validated</option><option value="active">In progress</option><option value="failed">Failed</option>
+        </select>
       </div>
-    </dialog>
-  );
+      {shown.length ? <table className="history-table">
+        <thead><tr><th scope="col">Task</th><th scope="col">Status</th><th scope="col">Created</th></tr></thead>
+        <tbody>{shown.map((run) => {
+          const Icon = patternIcons[run.input.pattern];
+          return <tr key={run.id}>
+            <td><button className="history-task" onClick={() => onOpen(run.id)}><span className="history-icon"><Icon size={17} /></span><span><strong>{run.title}</strong><small>{modeLabels[run.mode]}</small></span></button></td>
+            <td><RunStatus stage={run.stage} /></td><td><time dateTime={run.createdAt}>{runDates.format(new Date(run.createdAt))}</time></td>
+          </tr>;
+        })}</tbody>
+      </table> : <div className="empty-state"><Search size={24} /><strong>{loading ? "Loading runs…" : "No matching runs"}</strong>
+        {Boolean(query || filter !== "all") && <button className="action small" onClick={() => { setQuery(""); setFilter("all"); }}>Clear filters</button>}
+      </div>}
+    </div>
+  </section>;
 }
 
-function Status({ status, label }: { status: "pass" | "fail" | "error" | "skip" | "pending"; label?: string }) {
-  const Icon = { pass: CheckCircle2, fail: CircleX, error: AlertTriangle, skip: Circle, pending: RefreshCw }[status];
-  return <span className={`test-status ${status}`}><Icon size={14} aria-hidden="true" />{label ?? { pass: "Pass", fail: "Fail", error: "Error", skip: "Skipped", pending: "Running" }[status]}</span>;
+function SearchDialog({ runs, onOpen, onClose }: { runs: RunSummary[]; onOpen: (id: string) => void; onClose: () => void }) {
+  const [query, setQuery] = useState("");
+  const shown = runs.filter((run) => matches(run, query));
+  function search(event: FormEvent) {
+    event.preventDefault();
+    if (shown[0]) onOpen(shown[0].id);
+  }
+  return <Modal kind="search" title="Find a run" onClose={onClose}>
+    <form onSubmit={search}>
+      <label className="search-field"><Search size={18} /><input type="search" aria-label="Search runs" placeholder="Search by task, behavior, or status…" data-initial-focus value={query} onChange={(event) => setQuery(event.target.value)} /></label>
+    </form>
+    <div className="search-results">
+      {shown.map((run) => {
+        const Icon = patternIcons[run.input.pattern];
+        return <button key={run.id} className="search-result" onClick={() => onOpen(run.id)}>
+          <span className="history-icon"><Icon size={17} /></span><span><strong>{run.title}</strong><small>{modeLabels[run.mode]}</small></span><RunStatus stage={run.stage} />
+        </button>;
+      })}
+      {!shown.length && <p className="empty-state">No matching runs.</p>}
+    </div>
+  </Modal>;
 }
 
-function Diff({ patch, variant }: { patch?: string; variant: Variant }) {
-  if (!patch) return (
-    <div className="diff-placeholder">
-      <GitCommitHorizontal size={26} />
-      <strong>{variant === "base" ? "Pinned starting commit" : "Patch will appear here"}</strong>
-      <span>{variant === "base" ? "This variant runs with the original source files." : "The runner is preparing this variant."}</span>
-    </div>
-  );
-  const lines = patch.trimEnd().split("\n");
-  const path = lines.find((line) => line.startsWith("+++ b/"))?.slice(6) ?? "Source patch";
-  let left = 0;
-  let right = 0;
-  const rendered = lines.flatMap((line, index) => {
-    if (line.startsWith("@@")) {
-      const hunk = /^@@ -(\d+)(?:,\d+)? \+(\d+)(?:,\d+)? @@/.exec(line);
-      if (hunk) {
-        left = Number(hunk[1]);
-        right = Number(hunk[2]);
-      }
-      return [<div key={index} className="line hunk"><span /><span /><code>{line}</code></div>];
-    }
-    if (!left && !right) return [];
-    const type = line[0] === "+" ? "added" : line[0] === "-" ? "removed" : "context";
-    const oldNumber = type !== "added" ? left++ : "";
-    const newNumber = type !== "removed" ? right++ : "";
-    return [<div key={index} className={`line ${type}`}><span aria-hidden="true">{oldNumber}</span><span aria-hidden="true">{newNumber}</span><code>{line || " "}</code></div>];
-  });
-  return <div className="source-diff">
-    <div className="file"><FileCode2 size={15} /> <code>{path}</code>
-      <span className="delta"><b>+{lines.filter((line) => /^\+[^+]/.test(line)).length}</b><b>−{lines.filter((line) => /^-[^-]/.test(line)).length}</b></span>
-    </div>
-    <div className="diff-scroll" tabIndex={0} aria-label="Unified source diff">{rendered}</div>
-  </div>;
+function GenerateDialog({ pattern, intent, model, busy, error, onPattern, onIntent, onSubmit, onClose }: {
+  pattern: Pattern; intent: string; model?: string | null; busy: boolean; error: string;
+  onPattern: (value: Pattern) => void; onIntent: (value: string) => void; onSubmit: () => void; onClose: () => void;
+}) {
+  return <Modal title="Generate task" onClose={onClose}>
+    <form className="generator-form" onSubmit={(event) => { event.preventDefault(); onSubmit(); }}>
+      <fieldset>
+        <legend>Behavior pattern</legend>
+        <div className="pattern-options">{(Object.keys(patterns) as Pattern[]).map((key) => {
+          const Icon = patternIcons[key];
+          return <label className="pattern-option" key={key}>
+            <input type="radio" name="pattern" value={key} checked={pattern === key} data-initial-focus={pattern === key || undefined}
+              onChange={() => onPattern(key)} />
+            <Icon size={19} /><strong>{patterns[key].label}</strong>
+          </label>;
+        })}</div>
+        <p className="field-hint">{patterns[pattern].area}</p>
+      </fieldset>
+      <div className="intent-field">
+        <label htmlFor="intent">Feature intent</label>
+        <button type="button" className="text-link" onClick={() => onIntent(prompts[pattern])}>Use example</button>
+        <textarea className="textarea" id="intent" required minLength={8} maxLength={600} value={intent}
+          onChange={(event) => onIntent(event.target.value)} placeholder={prompts[pattern]} />
+        <span className="character-count">{intent.length}/600</span>
+      </div>
+      {error && <div className="notice error" role="alert"><AlertTriangle size={17} />{error}</div>}
+      <div className="modal-actions">
+        <p className="mode-note"><Terminal size={16} /> {model || "Guided templates"}</p>
+        <button type="button" className="action" onClick={onClose}>Cancel</button>
+        <button type="submit" className="action primary" disabled={busy || intent.trim().length < 8}>{busy ? <LoaderCircle className="spin" size={17} /> : <Plus size={17} />}{busy ? "Queuing…" : "Generate task"}</button>
+      </div>
+    </form>
+  </Modal>;
 }
 
 export default function App() {
+  const [location, setLocation] = useState(readLocation);
   const [runs, setRuns] = useState<RunSummary[]>([]);
-  const [selected, setSelected] = useState("");
   const [run, setRun] = useState<Run>();
-  const [model, setModel] = useState<string | null>(null);
-  const [variant, setVariant] = useState<Variant>("mistake");
-  const [attemptNumber, setAttemptNumber] = useState<number>();
-  const [selectedCheck, setSelectedCheck] = useState<string>();
-  const [requirement, setRequirement] = useState<string>();
-  const [dialog, setDialog] = useState<"generate" | "logs">();
-  const [drawer, setDrawer] = useState(false);
+  const [config, setConfig] = useState<WorkspaceConfig>();
+  const [dialog, setDialog] = useState<"generate" | "search" | "drawer" | "setup">();
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const [listError, setListError] = useState("");
+  const [runError, setRunError] = useState("");
+  const [actionError, setActionError] = useState("");
   const [submitError, setSubmitError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [pattern, setPattern] = useState<Pattern>("rule");
   const [intent, setIntent] = useState("");
+  const [toast, setToast] = useState("");
+  const selected = location.id || runs[0]?.id || "";
+  const { screen, variant } = location;
+  const preview = config?.execution === "preview";
+  const canExecute = config?.execution === "local";
+  const current = run?.id === selected ? run : undefined;
+  const active = runs.filter((item) => !finished(item.stage));
 
   useEffect(() => {
-    let live = true;
-    const refresh = async () => {
-      try {
-        const rows = await api<RunSummary[]>("runs");
-        if (!live) return;
-        setRuns(rows);
-        setSelected((current) => current || rows[0]?.id || "");
-        setError("");
-      } catch (cause) {
-        if (live) setError((cause as Error).message);
-      } finally {
-        if (live) setLoading(false);
-      }
-    };
-    void refresh();
-    void api<{ model: string | null }>("config").then((config) => { if (live) setModel(config.model); }).catch(() => {});
-    const timer = setInterval(refresh, 1800);
-    return () => { live = false; clearInterval(timer); };
+    const update = () => setLocation(readLocation());
+    window.addEventListener("popstate", update);
+    return () => window.removeEventListener("popstate", update);
   }, []);
 
   useEffect(() => {
-    if (!selected) return;
     let live = true;
-    let timer: number | undefined;
+    let recorded = false;
+    let timer: number;
+    const refresh = async () => {
+      try {
+        const rows = await api<RunSummary[]>("runs");
+        if (live) { setRuns(rows); setListError(""); }
+      } catch (cause) {
+        if (live) setListError((cause as Error).message);
+      } finally {
+        if (live) {
+          setLoading(false);
+          if (!recorded) timer = window.setTimeout(refresh, 1600);
+        }
+      }
+    };
+    void api<WorkspaceConfig>("config").then((value) => {
+      recorded = value.execution === "preview";
+      if (live) setConfig(value);
+    }).catch(() => {}).finally(() => { if (live) void refresh(); });
+    return () => { live = false; clearTimeout(timer); };
+  }, []);
+
+  useEffect(() => {
+    if (!selected || screen === "history") return;
+    let live = true;
+    let timer: number;
+    setRunError("");
     const poll = async () => {
       try {
-        const next = await api<Run>("runs/" + selected);
+        const next = await api<Run>("runs/" + encodeURIComponent(selected));
         if (!live) return;
         setRun(next);
-        if (!finished(next.stage)) timer = window.setTimeout(poll, 550);
+        setRunError("");
+        if (!finished(next.stage)) timer = window.setTimeout(poll, 500);
       } catch (cause) {
         if (!live) return;
-        setError((cause as Error).message);
-        timer = window.setTimeout(poll, 1200);
+        setRunError((cause as Error).message);
+        timer = window.setTimeout(poll, 1500);
       }
     };
     void poll();
     return () => { live = false; clearTimeout(timer); };
-  }, [selected]);
+  }, [selected, screen]);
 
-  const current = run?.id === selected ? run : undefined;
-  const attempt = current?.attempts.find((item) => item.number === attemptNumber) ?? current?.attempts.at(-1);
-  const task = attempt?.task;
-  const result = attempt?.results[variant];
-  const marks = result?.tests.filter((test) => test.suite === "feature") ?? [];
-  const regression = result?.tests.filter((test) => test.suite === "regression") ?? [];
-  const defaultCheck = marks.find((test) => test.status === "fail")?.id;
-  const activeCheck = selectedCheck ?? defaultCheck;
-  const activeRequirement = requirement ?? task?.checks.find((check) => checkId(check.name) === activeCheck)?.requirement;
-  const activeRuns = runs.filter((item) => !finished(item.stage));
+  useEffect(() => {
+    function shortcut(event: globalThis.KeyboardEvent) {
+      if (event.key.toLowerCase() !== "k" || !(event.ctrlKey || event.metaKey)) return;
+      if (document.querySelector("dialog[open]") && dialog !== "search") return;
+      event.preventDefault();
+      setDialog(dialog === "search" ? undefined : "search");
+    }
+    window.addEventListener("keydown", shortcut);
+    return () => window.removeEventListener("keydown", shortcut);
+  }, [dialog]);
 
-  function select(id: string) {
-    setSelected(id);
-    setVariant("mistake");
-    setAttemptNumber(undefined);
-    setSelectedCheck(undefined);
-    setRequirement(undefined);
-    setDrawer(false);
+  useEffect(() => {
+    if (!toast) return;
+    const timer = window.setTimeout(() => setToast(""), 2800);
+    return () => clearTimeout(timer);
+  }, [toast]);
+
+  function go(next: Location, replace = false) {
+    const url = new URL(window.location.href);
+    url.searchParams.delete("view");
+    url.searchParams.delete("run");
+    url.searchParams.delete("variant");
+    url.searchParams.delete("attempt");
+    if (next.screen !== "home" && (next.screen !== "review" || !next.id)) url.searchParams.set("view", next.screen);
+    if (next.id) url.searchParams.set("run", next.id);
+    if (next.variant !== "mistake") url.searchParams.set("variant", next.variant);
+    if (next.attempt) url.searchParams.set("attempt", String(next.attempt));
+    url.hash = "";
+    if (url.href !== window.location.href) {
+      if (replace) window.history.replaceState(null, "", url);
+      else window.history.pushState(null, "", url);
+    }
+    setLocation(next);
   }
-  function selectVariant(next: Variant) {
-    setVariant(next);
-    setSelectedCheck(undefined);
-    setRequirement(undefined);
+
+  function open(id: string, nextVariant: Variant = "mistake", attempt?: number) {
+    setRunError("");
+    setActionError("");
+    setDialog(undefined);
+    go({ screen: "review", id, variant: nextVariant, attempt });
+    window.scrollTo(0, 0);
   }
-  function moveTab(event: KeyboardEvent<HTMLButtonElement>, key: Variant) {
-    let index = keys.indexOf(key);
-    if (event.key === "ArrowRight") index = (index + 1) % keys.length;
-    else if (event.key === "ArrowLeft") index = (index + keys.length - 1) % keys.length;
-    else if (event.key === "Home") index = 0;
-    else if (event.key === "End") index = keys.length - 1;
-    else return;
-    event.preventDefault();
-    selectVariant(keys[index]);
-    document.getElementById("tab-" + keys[index])?.focus();
+
+  function navigate(next: Location["screen"]) {
+    setRunError("");
+    setDialog(undefined);
+    go(next === "home" ? { screen: "home", id: "", variant: "mistake" } : { ...location, screen: next });
+    if (screen !== next) window.scrollTo(0, 0);
   }
+
+  function openTerminal(id: string, nextVariant: Variant = "mistake", attempt?: number) {
+    setRunError("");
+    setDialog(undefined);
+    go({ screen: "terminal", id, variant: nextVariant, attempt });
+    if (screen !== "terminal") window.scrollTo(0, 0);
+  }
+
+  function showGenerator() {
+    if (!config) return;
+    setSubmitError("");
+    setDialog(preview ? "setup" : "generate");
+  }
+
   async function submit(data: Input | { replayId: string }) {
+    if (!canExecute) return;
     setSubmitting(true);
     setSubmitError("");
+    setActionError("");
     try {
       const next = await api<Run>("runs", data);
       setRun(next);
-      select(next.id);
-      setRuns((items) => [{ id: next.id, input: next.input, title: next.input.intent, stage: next.stage, mode: next.mode, createdAt: next.createdAt }, ...items]);
-      setDialog(undefined);
+      open(next.id);
+      const summary = { id: next.id, input: next.input, title: next.input.intent, stage: next.stage, mode: next.mode, createdAt: next.createdAt };
+      setRuns((items) => [summary, ...items.filter((item) => item.id !== next.id)]);
       if ("pattern" in data) setIntent("");
     } catch (cause) {
       const message = (cause as Error).message;
       if ("pattern" in data) setSubmitError(message);
-      else setError(message);
+      else setActionError(message);
     } finally {
       setSubmitting(false);
     }
   }
 
+  async function copy(value: string, message: string) {
+    try {
+      await navigator.clipboard.writeText(value);
+      setToast(message);
+    } catch {
+      setActionError("Clipboard access is unavailable in this browser.");
+      setToast("Clipboard access unavailable");
+    }
+  }
+
   function rail() {
-    const render = (item: RunSummary) => {
+    const samples = runs.filter((item) => item.mode === "sample");
+    const recent = runs.filter((item) => item.mode !== "sample").slice(0, 3);
+    const taskLink = (item: RunSummary) => {
       const Icon = patternIcons[item.input.pattern];
-      return <button key={item.id} className={`task-link ${selected === item.id ? "selected" : ""}`}
-        aria-current={selected === item.id ? "true" : undefined} onClick={() => select(item.id)}>
-        <span className="task-icon"><Icon size={17} /></span>
-        <span className="task-label"><strong>{item.title}</strong><small>{patterns[item.input.pattern].label}</small></span>
-        {item.stage === "validated" ? <Check size={15} className="pass-mark" aria-label="Validated" />
-          : item.stage === "failed" ? <AlertTriangle size={15} className="fail-mark" aria-label="Failed" />
-          : <RefreshCw size={15} className="running-mark" aria-label={stageLabels[item.stage]} />}
+      const chosen = screen === "review" && selected === item.id;
+      return <button key={item.id} className={`task-link ${chosen ? "selected" : ""}`} aria-current={chosen || undefined} onClick={() => open(item.id)}>
+        <span className="task-icon"><Icon size={16} /></span>
+        <span className="task-label"><strong>{item.title}</strong><small>{item.mode === "sample" ? patterns[item.input.pattern].label
+          : <>{modeLabels[item.mode]} · <time dateTime={item.createdAt}>{runDates.format(new Date(item.createdAt))}</time></>}</small></span>
+        {item.stage === "validated" ? <CircleCheck size={15} className="rail-pass" aria-label="Validated" />
+          : item.stage === "failed" ? <AlertTriangle size={15} className="rail-fail" aria-label="Failed" />
+          : <LoaderCircle size={15} className="spin rail-running" aria-label={stageLabels[item.stage]} />}
       </button>;
     };
-    const samples = runs.filter((item) => item.mode === "sample");
-    const history = runs.filter((item) => item.mode !== "sample");
     return <>
-      <div className="repo-card"><GitFork size={17} /><div><strong>pallets / click</strong><small>Click 8.5.1</small></div></div>
-      <nav aria-label="Runs">
-        {!!samples.length && <><h2>Sample tasks</h2>{samples.map(render)}</>}
-        <h2>Run history</h2>
-        {history.length ? history.map(render) : <p className="rail-empty">Generated and replayed tasks appear here.</p>}
+      <button className="brand" onClick={() => navigate("home")} aria-label="Task Foundry home">
+        <FoundryMark /><span>Task Foundry</span>
+      </button>
+      <nav aria-label="Workspace">
+        <div className="rail-group primary-nav">
+          <button aria-current={screen === "home" ? "page" : undefined} onClick={() => navigate("home")}><LayoutDashboard size={18} /> Workbench</button>
+          <button aria-current={screen === "review" ? "page" : undefined} onClick={() => navigate("review")}><Layers2 size={18} /> Review workspace</button>
+          <button aria-current={screen === "history" ? "page" : undefined} onClick={() => navigate("history")}><History size={18} /> Run history{active.length > 0 && <span className="rail-count">{active.length}</span>}</button>
+          <button aria-current={screen === "terminal" ? "page" : undefined} onClick={() => navigate("terminal")}><Terminal size={18} /> Terminal</button>
+        </div>
+        {samples.length > 0 && <div className="rail-group"><h2>Sample tasks</h2>{samples.map(taskLink)}</div>}
+        {recent.length > 0 && <div className="rail-group"><h2>Recent runs</h2>{recent.map(taskLink)}</div>}
       </nav>
-      <div className="rail-footer"><SquareTerminal size={16} /><span>Local workspace</span>{activeRuns.length > 0 && <span className="queue-count">{activeRuns.length} active</span>}</div>
+      <div className="rail-bottom">
+        {(config ?? current) && <div className="rail-repo"><GitFork size={17} /><div><strong>{config?.repository ?? current?.repository}</strong><code>{(config?.commit ?? current?.commit)?.slice(0, 7)}</code></div></div>}
+        <div className="rail-service"><span className={`service-dot ${listError ? "offline" : loading ? "connecting" : ""}`} />
+          {listError ? "Workspace disconnected" : loading ? "Connecting…" : preview ? "Public evidence preview" : "Local runner connected"}
+        </div>
+      </div>
     </>;
   }
 
-  function testCard(test: TestResult) {
-    const mapping = task?.checks.find((check) => checkId(check.name) === test.id);
-    const expanded = activeCheck === test.id;
-    return <div className={`test-card ${expanded ? "expanded" : ""} ${test.status}`} key={test.id}>
-      <button className="test-button" aria-expanded={expanded} onClick={() => {
-        setSelectedCheck(expanded ? "" : test.id);
-        setRequirement(expanded ? undefined : mapping?.requirement);
-      }}>
-        <Status status={test.status} />
-        <strong>{mapping?.title ?? test.id.split("::").at(-1)}</strong>
-        {expanded ? <ChevronDown size={15} /> : <ChevronRight size={15} />}
-      </button>
-      {expanded && <div className="test-detail">
-        <code className="test-name">{test.id.split("::").at(-1)}</code>
-        {mapping && <button className="text-link" onClick={() => {
-          setRequirement(mapping.requirement);
-          const target = document.getElementById(mapping.requirement);
-          target?.focus({ preventScroll: true });
-          target?.scrollIntoView({ block: "nearest" });
-        }}><ListChecks size={14} /> {mapping.requirement}</button>}
-        {Object.hasOwn(test, "expected") && <div className="values">
-          <div><span>Expected</span><pre>{show(test.expected)}</pre></div>
-          <div><span>Actual</span><pre>{show(test.actual)}</pre></div>
+  return <div className="app-shell">
+    <a className="skip-link" href="#main-content">Skip to workspace</a>
+    <aside className="rail">{rail()}</aside>
+    <div className="app-main">
+      <header className="topbar">
+        <div className="topbar-context">
+          <button className="icon-btn mobile-menu" aria-label="Open navigation" onClick={() => setDialog("drawer")}><Menu size={22} /></button>
+          <span className="desktop-context">Innodata <span>/</span> <strong>Track 1</strong></span>
+          <span className="mobile-brand"><FoundryMark /><strong>Task Foundry</strong></span>
+        </div>
+        <div className="topbar-actions">
+          <button className="action search-trigger" aria-label="Search runs" onClick={() => setDialog("search")}><Search size={16} /><span>Search runs</span><kbd>{navigator.platform.includes("Mac") ? <Command size={11} /> : "Ctrl"} K</kbd></button>
+          <button className="action primary generate-trigger" onClick={showGenerator} disabled={!config}>
+            {preview ? <Terminal size={18} /> : <Plus size={19} />} {preview ? "Run locally" : "Generate task"}
+          </button>
+        </div>
+      </header>
+      <main id="main-content" tabIndex={-1}>
+        {(listError || runError || actionError) && <div className="notice error" role="alert"><AlertTriangle size={18} />
+          <span>{actionError || runError || listError}</span>
+          {actionError && <button className="icon-btn" aria-label="Dismiss error" onClick={() => setActionError("")}><X size={16} /></button>}
+          {runError && selected !== runs[0]?.id && runs[0] && <button className="action small" onClick={() => open(runs[0].id)}>Open sample</button>}
         </div>}
-        {test.message && !Object.hasOwn(test, "expected") && <pre className="test-message">{test.message}</pre>}
-      </div>}
-    </div>;
-  }
-
-  const launch = (event: FormEvent) => { event.preventDefault(); void submit({ pattern, intent }); };
-  return <>
-    <header className="topbar">
-      <div className="brand">
-        <button className="icon-btn mobile-menu" aria-label="Open tasks" onClick={() => setDrawer(true)}><Menu size={21} /></button>
-        <div className="brand-icon"><CodeXml size={22} strokeWidth={2.4} /></div>
-        <strong>Task Foundry</strong>
-      </div>
-      <div className="header-right">
-        <span className="header-context">Innodata <span>/</span> Track 1</span>
-        <button className="btn btn-primary primary" onClick={() => { setSubmitError(""); setDialog("generate"); }}><Plus size={17} /> Generate task</button>
-      </div>
-    </header>
-    <div className="workspace">
-      <aside className="rail">{rail()}</aside>
-      <main className="central">
-        {error && <div className="notice error" role="alert"><AlertTriangle size={17} /><span>{error}</span><button className="icon-btn" aria-label="Dismiss error" onClick={() => setError("")}><X size={16} /></button></div>}
-        {!current && <div className="blank" role="status">{loading || selected ? "Loading review workspace…" : "Generate a task to begin reviewing evidence."}</div>}
-        {current && <>
-          <div className="task-header">
-            <div className="task-meta"><span><GitCommitHorizontal size={15} /> <code>{current.commit.slice(0, 7)}</code></span><span className="mode">{current.mode === "sample" ? "Sample task" : current.mode === "guided" ? "Guided generation" : current.mode === "model" ? "Model generation" : "Replay"}</span></div>
-            <h1>{task?.title ?? current.input.intent}</h1>
-            {task && <p>{task.summary}</p>}
-            <div className="task-actions">
-              {current.stage === "validated" && <>
-                <Status status="pass" label="Validated" />
-                <button className="btn text-btn" disabled={submitting} onClick={() => void submit({ replayId: current.id })}><RefreshCw size={15} /> Replay</button>
-                <a className="btn text-btn" href={`/api/runs/${current.id}/export`}><ArrowDownToLine size={15} /> Export</a>
-              </>}
-              {!finished(current.stage) && <span className="notice pending" role="status"><RefreshCw size={16} />{stageLabels[current.stage]}{attempt && attempt.number > 1 ? ` · Attempt ${attempt.number}` : ""}</span>}
-            </div>
-          </div>
-          {current.attempts.length > 1 && <div className="attempt-picker">
-            <label htmlFor="attempt">Attempt</label>
-            <select id="attempt" className="select" value={attempt?.number} onChange={(event) => {
-              setAttemptNumber(Number(event.target.value));
-              selectVariant("mistake");
-            }}>{current.attempts.map((item: Attempt) => <option key={item.number} value={item.number}>{item.number}{item.failure ? " · Failed" : ""}</option>)}</select>
-          </div>}
-          {attempt?.failure && <div className="notice error run-error" role="status">
-            <AlertTriangle size={19} /><div><strong>{attempt.failure.kind === "infrastructure" ? "Infrastructure error" : "Validation failed"} · {stageLabels[attempt.failure.stage]}</strong>
-              <p>{attempt.failure.message}</p></div>
-          </div>}
-          {task && <>
-            <section className="requirements" aria-labelledby="reqs-heading">
-              <div className="section-heading"><ListChecks size={18} /><h2 id="reqs-heading">Requirements</h2><span>{task.checks.length} checks linked</span></div>
-              <div className="req-list">{task.requirements.map((req) => <article id={req.id} tabIndex={-1} key={req.id}
-                className={`req ${activeRequirement === req.id ? "active" : ""}`}>
-                <div className="req-head"><code>{req.id}</code><h3>{req.title}</h3>{activeRequirement === req.id && <span className="req-active">Linked test</span>}</div>
-                <p>{req.description}</p>
-              </article>)}</div>
-            </section>
-            <section className="comparison" aria-labelledby="comparison-heading">
-              <div className="section-heading"><Braces size={18} /><h2 id="comparison-heading">Source comparison</h2></div>
-              <div className="variant-tabs" role="tablist" aria-label="Source variant">
-                {keys.map((key) => <button key={key} role="tab" id={"tab-" + key} aria-selected={variant === key}
-                  aria-controls="comparison-panel" tabIndex={variant === key ? 0 : -1}
-                  onKeyDown={(event) => moveTab(event, key)} onClick={() => selectVariant(key)}>{variants[key]}</button>)}
-              </div>
-              <div role="tabpanel" id="comparison-panel" aria-labelledby={"tab-" + variant}>
-                <Diff variant={variant} patch={variant === "base" ? undefined : task.patches[variant]} />
-              </div>
-            </section>
-          </>}
-        </>}
+        {screen === "home" ? <Workbench featured={current} runs={runs} bundleUrl={config?.bundleUrl} canGenerate={canExecute} onGenerate={showGenerator} onReview={open} onTerminal={openTerminal} onHistory={() => navigate("history")} />
+          : screen === "history" ? <HistoryView runs={runs} onOpen={open} loading={loading} />
+          : current ? screen === "terminal" ? <TerminalView key={current.id} run={current} runs={runs} variant={variant} attemptNumber={location.attempt}
+            onRun={openTerminal} onVariant={(next) => go({ ...location, id: selected, variant: next }, true)}
+            onAttempt={(attempt) => go({ ...location, id: selected, attempt }, true)} onReview={() => open(selected, variant, location.attempt)} onCopy={copy} />
+          : <Review key={current.id} run={current} variant={variant} attemptNumber={location.attempt} submitting={submitting} canExecute={canExecute}
+            onVariant={(next) => go({ ...location, id: selected, variant: next }, true)}
+            onAttempt={(attempt) => go({ ...location, id: selected, attempt }, true)}
+            onReplay={() => void submit({ replayId: current.id })} onLogs={(attempt) => openTerminal(current.id, variant, attempt)} onCopy={copy} />
+          : loading || selected && !runError ? <div className="skeleton-screen" role="status" aria-label="Loading review">
+            <div /><div /><div /><span className="sr-only">Loading review…</span></div>
+          : !runError && !listError && <div className="empty-state"><FileStack size={28} /><strong>No tasks yet</strong><button className="action primary" onClick={() => setDialog("generate")}><Plus size={18} /> Generate a task</button></div>}
       </main>
-      <aside className="evidence" aria-labelledby="evidence-heading">
-        <div className="evidence-heading"><FlaskConical size={19} /><h2 id="evidence-heading">Validation</h2>
-          <button className="btn text-btn logs-btn" disabled={!result?.logs && !attempt?.failure} onClick={() => setDialog("logs")}><ScrollText size={15} /> Logs</button></div>
-        {current && <div className="evidence-body">
-          <div className="evidence-summary">
-            <span className="eyebrow">Selected variant</span>
-            <h3>{variants[variant]}</h3>
-            {result ? <div className="status-row">
-              {result.error ? <Status status="error" label="Infrastructure error" /> : <>
-                <Status status="pass" label={`${result.tests.filter((test) => test.status === "pass").length} passed`} />
-                {!!result.tests.filter((test) => test.status === "fail").length && <Status status="fail" label={`${result.tests.filter((test) => test.status === "fail").length} failed`} />}
-              </>}
-            </div> : <p className="muted">{finished(current.stage) ? "No results for this variant." : "Awaiting results."}</p>}
-          </div>
-          <section className="tests" aria-label="Feature tests">
-            <div className="tests-heading"><h3>Feature tests</h3><span>{marks.length}</span></div>
-            {marks.length ? marks.map(testCard) : <p className="muted">No feature tests recorded yet.</p>}
-          </section>
-          {regression.length > 0 && <details className="regression"><summary><ChevronRight size={16} /><strong>Regression tests</strong><span>{regression.length}</span></summary>
-            {regression.map((test) => <div className="reg-row" key={test.id}><Status status={test.status} /><code>{test.id.split("::").at(-1)}</code></div>)}
-          </details>}
-          {result && <p className="duration"><GitCommitHorizontal size={14} /> {(result.durationMs / 1000).toFixed(2)} s <span>·</span> isolated checkout</p>}
-        </div>}
-      </aside>
     </div>
-    {drawer && <Modal title="Tasks" onClose={() => setDrawer(false)}><div className="drawer-rail">{rail()}</div></Modal>}
-    {dialog === "generate" && <Modal title="Generate task" onClose={() => setDialog(undefined)}>
-      <form className="generator-form" onSubmit={launch}>
-        <label htmlFor="pattern">Behavior pattern</label>
-        <select className="select" id="pattern" value={pattern} onChange={(event) => setPattern(event.target.value as Pattern)}>
-          {Object.entries(patterns).map(([id, value]) => <option key={id} value={id}>{value.label}</option>)}
-        </select>
-        <small>{patterns[pattern].area}</small>
-        <label htmlFor="intent">Feature intent</label>
-        <textarea className="textarea" id="intent" required minLength={8} maxLength={600} value={intent}
-          onChange={(event) => setIntent(event.target.value)} placeholder={prompts[pattern]} />
-        <button type="button" className="text-link example-link" onClick={() => setIntent(prompts[pattern])}>Use example</button>
-        <p className="muted">{model ? `Model · ${model}` : "Guided mode uses templates grounded in Click."}</p>
-        {submitError && <div className="notice error" role="alert"><AlertTriangle size={16} />{submitError}</div>}
-        <div className="modal-actions"><button type="button" className="btn text-btn" onClick={() => setDialog(undefined)}>Cancel</button>
-          <button type="submit" className="btn btn-primary primary" disabled={submitting}><Plus size={17} />{submitting ? "Queuing…" : "Generate task"}</button></div>
-      </form>
+    {dialog === "drawer" && <Modal kind="drawer" title="Workspace navigation" onClose={() => setDialog(undefined)}><div className="drawer-rail">{rail()}</div></Modal>}
+    {dialog === "search" && <SearchDialog runs={runs} onOpen={open} onClose={() => setDialog(undefined)} />}
+    {dialog === "generate" && <GenerateDialog pattern={pattern} intent={intent} model={config?.model} busy={submitting} error={submitError}
+      onPattern={setPattern} onIntent={setIntent} onSubmit={() => void submit({ pattern, intent })} onClose={() => setDialog(undefined)} />}
+    {dialog === "setup" && <Modal title="Run Task Foundry locally" onClose={() => setDialog(undefined)}>
+      <p className="muted">This public preview serves recorded validation evidence. The local runner generates new tasks and replays saved ones in clean checkouts.</p>
+      <pre className="setup-commands" tabIndex={0}>{setupCommands}</pre>
+      <div className="modal-actions">
+        <a className="action" href="https://github.com/AnuranjanJain/Innodata-26#run-locally">Setup guide</a>
+        <button className="action primary" onClick={() => void copy(setupCommands, "Setup commands copied")}><Clipboard size={16} /> Copy commands</button>
+      </div>
     </Modal>}
-    {dialog === "logs" && <Modal title={`${variants[variant]} · Logs`} onClose={() => setDialog(undefined)}>
-      <pre className="raw-logs" tabIndex={0}>{result?.logs || attempt?.failure?.message}</pre>
-    </Modal>}
-  </>;
+    {toast && <div className="toast-message" role="status"><Activity size={16} />{toast}</div>}
+  </div>;
 }

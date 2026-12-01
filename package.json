@@ -7,7 +7,9 @@
     "dev": "node --env-file-if-exists=.env server/dev.ts",
     "start": "node --env-file-if-exists=.env server/api.ts",
     "build": "tsc --noEmit && vite build",
-    "foundry": "node --env-file-if-exists=.env server/cli.ts"
+    "foundry": "node --env-file-if-exists=.env server/cli.ts",
+    "build:preview": "npm run build && node server/preview.ts",
+    "verify:submission": "node --env-file-if-exists=.env server/verify-submission.ts"
   },
   "dependencies": {
     "@fontsource/geist": "^5.2.0",

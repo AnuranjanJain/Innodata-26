@@ -19,11 +19,12 @@ const commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1";
 const remote = `https://github.com/${repository}.git`;
 const repo = resolve(root, process.env.FOUNDRY_REPO ?? ".foundry/click");
 const harness = join(root, "harness");
-const python = process.env.FOUNDRY_PYTHON || join(root, ".venv/bin/python");
+const pythonSetting = process.env.FOUNDRY_PYTHON || join(root, ".venv/bin/python");
+const python = pythonSetting.includes("/") ? resolve(root, pythonSetting) : pythonSetting;
 const timeout = Number(process.env.FOUNDRY_TIMEOUT_MS ?? 45_000);
 const gitEnv = { PATH: process.env.PATH, LANG: "C.UTF-8", GIT_CONFIG_NOSYSTEM: "1", GIT_CONFIG_GLOBAL: "/dev/null" };
 
-export const adapter = { repository, commit, remote, repo, areas, harness, gitEnv };
+export const adapter = { repository, commit, remote, repo, areas, harness, gitEnv, python };
 
 export async function checkout<T>(use: (cwd: string) => Promise<T>) {
   const directory = await mkdtemp(join(tmpdir(), "task-foundry-"));
@@ -75,7 +76,7 @@ export async function suite(cwd: string, pattern: Pattern, kind: TestResult["sui
     "-v", `${cwd}:/workspace:rw`, "-v", `${harness}:/harness:ro`, "-w", "/workspace",
     "-e", "PYTHONPATH=/workspace/src", "-e", "HOME=/tmp", image, "python", "/harness/report.py", ...args];
   const result = await command(
-    isolated ? "docker" : (python.includes("/") ? resolve(root, python) : python),
+    isolated ? "docker" : python,
     isolated ? dockerArgs : [script, ...args], { cwd, env, timeout },
   );
   if (isolated && result.error) await command("docker", ["rm", "-f", name], { cwd, env, timeout: 5000 });

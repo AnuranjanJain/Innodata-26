@@ -1,31 +1,94 @@
 # Task Foundry
 
-Task Foundry generates and reviews feature-development tasks on [Pallets Click 8.5.1](https://github.com/pallets/click/commit/cf19179e8e2fd54c601378cec9e0d21bb12b6fb1). It opens on a choice-matching mistake. The failing test shows the expected choice, the rejection that occurred, and the requirement that specifies the behavior.
+**A coding-task generator with a workspace for reviewing what the tests proved.**
+
+Built for Innodata Track 1 · Coding Task Factory
+
+[Judge walkthrough](#judge-walkthrough) · [Watch the demos](#watch-it-work) · [Run locally](#run-locally) · [Submission status](#submission-status)
+
+![Task Foundry Workbench with a real sample validation, generation controls, and links to review each variant](docs/media/workbench-home.png)
+
+Task Foundry turns a feature intent into requirements, tests, and a reference patch for a pinned codebase. It also creates a deliberate mistake so reviewers can see whether a test catches the intended regression. Open the Workbench sample to see why a tab-padded CLI choice was rejected and which requirement the failure checks.
+
+---
+
+## Judge walkthrough
+
+1. Open **Review a sample** and select **Test matrix**. Each cell opens the recorded assertion for that variant. The whitespace sample shows the reference passing and the deliberate mistake failing the tab-padding check.
+2. Open **Logs** to see the original pytest output, or select **Export** to download that task's package.
+3. Use **Download judge bundle** in the hosted Workbench to get the three distinct samples, runnable source, full run manifests, and a validation summary. The hosted viewer serves bundled evidence. Run the pipeline locally to generate or replay tasks.
+
+Rebuild the same bundle locally, or supply a destination filename followed by the validated run IDs or manifest paths you want to submit.
+
+```sh
+npm run verify:submission
+npm run foundry -- bundle .foundry/task-foundry-submission.tar.gz
+```
+
+The verification command replays each bundled sample and independently runs its exported Python verifier on fresh checkouts. The expected rewards are `0.0` for the starting repo, `1.0` for the reference, and `0.5` for the deliberate mistake in these three samples.
+
+---
+
+## Watch it work
+
+### Trace a failed test to the code
+
+Jump from the failed assertion to its requirement, switch between the starting repo, reference, and deliberate mistake, then inspect the feature-test patch and logs.
+
+![Animation of the reviewer opening a linked requirement, comparing variants, and inspecting the feature-test patch and logs](docs/media/trace-a-test-failure.gif)
+
+The dedicated **Terminal** shows the original pytest output with line numbers and highlights passing checks in green and failures in red. Select a run and variant, then search, filter, wrap long lines, switch to plain text, or download the original log.
+
+![Task Foundry terminal showing green passing pytest output and red assertion failures with filtering controls](docs/media/terminal-output.png)
+
+### Generate and replay a package
+
+Enter a fresh request for a line-by-line view of captured stderr. Guided mode builds and validates the package, then **Replay** runs the same checks from clean checkouts.
+
+![Animation of a fresh guided request progressing through validation, followed by replay of the saved run](docs/media/generate-and-replay.gif)
+
+<details>
+<summary>See the review workspace, run history, and mobile layout</summary>
+
+![Task review showing a deliberate Click mistake, its linked requirement, and expected versus actual output](docs/media/task-review-workspace.png)
+
+| Searchable run history | Mobile review |
+| --- | --- |
+| <img src="docs/media/run-history.png" alt="Run history with status totals, filters, and review links" width="680"> | <img src="docs/media/mobile-review.png" alt="Mobile Task Foundry showing requirements and validation" width="220"> |
+
+</details>
+
+---
 
 ## Run locally
 
-Requires Node.js 22.18 or newer, Git, Python 3.12, and tar. Docker is required for model-authored code and for Harbor.
+### Open the workspace
+
+Install Node.js 22.18 or newer and run the following from the project root. The saved sample runs open immediately.
 
 ```sh
 npm ci
+npm run dev
+```
+
+Open [Task Foundry on localhost](http://127.0.0.1:5173). Use **Run history** or press **Ctrl+K** (**⌘K** on macOS) to find a run. **Copy link** preserves the selected task and variant. For a production build, use `npm run build` followed by `npm start`.
+
+### Generate, replay, and export locally
+
+Install Git, Python 3.12, and `tar`. Set up the pinned [Click 8.5.1 checkout](https://github.com/pallets/click/commit/cf19179e8e2fd54c601378cec9e0d21bb12b6fb1) and its test dependencies.
+
+```sh
 mkdir -p .foundry
 git clone --depth 1 --branch 8.5.1 https://github.com/pallets/click.git .foundry/click
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r harness/requirements.txt
-npm run dev
 ```
 
-Open [the local workspace](http://127.0.0.1:5173). The saved examples can be reviewed immediately. For a production build, run `npm run build` followed by `npm start`.
+In the workspace, select **Generate task → Add a derived view** and enter “Expose captured stderr as lines, preserving empty lines.” The three guided patterns work without model credentials. A validated run can be replayed or exported as a compressed task directory.
 
-- Select a variant to see its code and test results. The failing test links back to the affected requirement. **Logs** opens the recorded runner output.
-- Select **Generate task**, pick **Add a derived view**, and enter “Expose captured stderr as lines, preserving empty lines.” This produces a fresh package for stderr. The bundled view covers mixed terminal output.
-- Select **Replay** to validate all three variants again from clean checkouts. Select **Export** to download the validated Harbor task directory as a compressed archive.
+### Enable model generation
 
-The no-credential path supports the three bundled behaviors and a choice of stream for the derived view. Configure model generation to author other features within the adapter’s three Click workflows.
-
-## Model generation
-
-Add the organizer-provided values to a local `.env` file. The URL accepts OpenAI-compatible chat completions.
+Add the approved provider settings to a local `.env` file. The endpoint accepts OpenAI-compatible chat completions. Credentials stay server-side.
 
 ```dotenv
 FOUNDRY_MODEL=provider/model-id
@@ -38,39 +101,65 @@ docker build -t task-foundry-click:8.5.1 harness
 npm run dev
 ```
 
-The model receives the feature intent and excerpts from Click source and upstream tests. It drafts requirements with stable IDs first. Two separate requests then produce tests and reference edits from the same requirements. A fourth request makes a deliberate mistake aimed at one test. Test and implementation patches cover distinct files. The runner checks exact test IDs and expected outcomes, including a structured assertion mismatch for each intended failure.
+Model-authored code runs in a network-disabled Docker container. Replaying a model-authored run also uses Docker and needs no model key. The [project status](#submission-status) records which parts of this flow have been verified.
 
-Each variant gets a fresh detached clone at the pinned commit. Model-authored code runs in a network-disabled Docker container with only its temporary checkout writable. The guided templates use the local Python environment. Replay accepts IDs and trusted local manifests. A model replay uses Docker and needs no API key. If a model-authored package fails validation, the runner feeds the failure back to one additional generation attempt and retains the earlier evidence.
+<details>
+<summary>Runner configuration</summary>
 
-The local adapter accepts `FOUNDRY_REPO` for another checkout of the pinned commit, `FOUNDRY_PYTHON` for a Python executable with pinned dependencies, `FOUNDRY_IMAGE` for the validation image, `FOUNDRY_TIMEOUT_MS` for the per-suite timeout, and `FOUNDRY_RUNS_DIR` for the manifest directory. `PORT` defaults to 5173. The development and production servers listen on loopback.
+| Variable | Purpose |
+| --- | --- |
+| `FOUNDRY_REPO` | Path to another local checkout containing the pinned Click commit |
+| `FOUNDRY_PYTHON` | Python executable with the pinned dependencies for guided tasks |
+| `FOUNDRY_IMAGE` | Docker image for model-authored validation |
+| `FOUNDRY_TIMEOUT_MS` | Timeout for each test suite |
+| `FOUNDRY_RUNS_DIR` | Directory for saved run manifests |
+| `PORT` | Loopback server port, default `5173` |
 
-## CLI
+</details>
 
-```sh
-npm run foundry -- list
-npm run foundry -- generate view "Expose captured stderr as lines, preserving empty lines."
-npm run foundry -- replay samples/sample-01-rule.json --logs
-npm run foundry -- export sample-01-rule generated_tasks
-npm run foundry -- samples
-npm run foundry -- submission
-```
+---
 
-The UI and CLI share the runner. The API creates runs with `POST /api/runs` and polls them with `GET /api/runs` and `GET /api/runs/:id`. The `GET /api/runs/:id/export` endpoint serves validated packages. Each saved run retains its base commit, feature intent, model or template identifier, requirements, patches, test evidence, logs, and the outcome of each attempt.
+## How validation works
 
-## Samples and evidence
+Model mode drafts requirements with stable IDs first. Separate requests write the feature tests and reference patch, then a fourth request introduces a mistake aimed at one check. The runner applies each variant in its own checkout of the same commit and retains the test IDs, assertion values, and raw logs. A failed model validation can trigger one more generation attempt. Both attempts remain available for review.
 
-| Sample | Behavior exercised | Deliberate mistake | Upstream tests passed per variant |
+| Variant | What the runner expects |
+| --- | --- |
+| **Starting repo** | Tests for the missing behavior fail as declared. Upstream regression tests pass. |
+| **Reference solution** | Feature tests and upstream regression tests pass. |
+| **Deliberate mistake** | The targeted feature assertion fails. Other feature tests and upstream regression tests pass. |
+
+Patch errors, setup failures, and timeouts are recorded as infrastructure failures. Export becomes available after validation. The React workspace and CLI share the TypeScript runner and the same saved run format.
+
+## Sample tasks and results
+
+Each of the three bundled tasks passed local validation across all variants. The local runs preserved **184 upstream regression checks** across the three samples. The definitions were reviewed against the recorded expected and actual values. The exported packages came directly from the guided pipeline.
+
+| Sample | Behavior under test | Deliberate mistake | Regression checks per variant |
 | --- | --- | --- | ---: |
-| Trim whitespace in choices | Opt-in token normalization while returning the original choice | Strips spaces and leaves surrounding tabs | 110 |
-| Temporarily replace a context object | Scoped state and nested exception unwinding | Restores only on normal exit | 30 |
-| Expose mixed terminal output as lines | Derive a list from interleaved stdout and stderr | Discards interior blank lines | 44 |
+| [Choice whitespace](samples/sample-01-rule.json) | Opt-in token normalization that preserves the original choice | Trims spaces and leaves surrounding tabs | 110 |
+| [Scoped context object](samples/sample-02-transition.json) | Restore nested state after a scope exits | Restores state only on normal exit | 30 |
+| [Mixed output lines](samples/sample-03-view.json) | Derive ordered lines from stdout and stderr | Drops interior blank lines | 44 |
 
-Every starting repo run failed its two feature assertions. Every reference passed both. Each deliberate mistake passed the primary behavior and failed its targeted edge case. The sample definitions were reviewed against the recorded expected and actual values. The sample packages came directly from the templates and export command, with no edits to generated artifacts.
+[Generated task packages](generated_tasks/) · [Verifier results and browser checks](evidence/README.md) · [Run timings and model usage](pipeline_run.json)
 
-- [Saved manifests](samples) contain the complete test evidence and logs for each sample.
-- [Generated packages](generated_tasks) contain the instructions, patches, verifier, and Docker environment.
-- [Pipeline run log](pipeline_run.json) records timing and model usage for the samples.
-- [Validation evidence](evidence/README.md) records the grader results and browser checks.
-- [Demo](evidence/demo.mp4) shows a fresh request, validation, and replay.
+---
 
-These samples use a public Track 1 kit mirror for the initial Harbor contract. The India event FAQ distributes its authoritative interface, repository, and access to registered teams. Registered-kit confirmation, a provider-backed generation run, and Docker/Harbor self-checks remain outstanding. [Event FAQ](https://hack2skill.com/event/innodata/?sectionid=6aee18049be15aea6703ac81) · [Mirrored Harbor interface](https://raw.githubusercontent.com/bananadonn/InnnodataHack2026/main/kit/docs/harbor_task_interface.md)
+## CLI reference
+
+| Action | Command |
+| --- | --- |
+| List saved runs | `npm run foundry -- list` |
+| Generate a guided task | `npm run foundry -- generate view "Expose captured stderr as lines, preserving empty lines."` |
+| Replay a manifest with logs | `npm run foundry -- replay samples/sample-01-rule.json --logs` |
+| Export a validated run | `npm run foundry -- export sample-01-rule generated_tasks` |
+| Rebuild the bundled samples | `npm run foundry -- samples` |
+| Export the bundled samples and usage log | `npm run foundry -- submission` |
+| Build a standalone judge bundle | `npm run foundry -- bundle` |
+| Reproduce the sample verifier results | `npm run verify:submission` |
+
+The local API uses `POST /api/runs` for generation and replay, `GET /api/runs` for history, `GET /api/runs/:id` for status and evidence, and `GET /api/runs/:id/export` for downloads.
+
+## Submission status
+
+The three bundled packages passed the local verifier. The GIFs show a real **guided** generation and replay. Model integration has been exercised with stubbed responses. The registered Track 1 kit, an approved-provider run, and Docker/Harbor self-checks still need confirmation. The exporter currently follows a public Harbor kit mirror. [Official event FAQ](https://hack2skill.com/event/innodata/?sectionid=6aee18049be15aea6703ac81) · [Mirrored Harbor interface](https://raw.githubusercontent.com/bananadonn/InnnodataHack2026/main/kit/docs/harbor_task_interface.md)

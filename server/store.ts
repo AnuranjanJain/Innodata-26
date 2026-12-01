@@ -39,6 +39,16 @@ export async function get(id: string) {
   return await read(data, id) ?? await read(samples, id);
 }
 
+export async function bundledRuns() {
+  const names = (await readdir(samples)).filter((name) => name.endsWith(".json")).sort();
+  return Promise.all(names.map(async (name) => {
+    const id = name.slice(0, -5);
+    const run = await read(samples, id);
+    if (!run || !validId.test(id) || run.id !== id || run.mode !== "sample") throw new Error(`Invalid bundled sample ${name}.`);
+    return run;
+  }));
+}
+
 export async function list() {
   const names = await Promise.all([samples, data].map(async (directory) => {
     try { return await readdir(directory); }

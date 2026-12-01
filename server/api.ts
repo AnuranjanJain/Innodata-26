@@ -60,7 +60,7 @@ async function body(request: IncomingMessage) {
 async function handle(request: IncomingMessage, response: ServerResponse) {
   const url = new URL(request.url ?? "/", "http://localhost");
   if (url.pathname === "/api/config" && request.method === "GET") {
-    return send(response, 200, { repository: adapter.repository, commit: adapter.commit, model: configuredModel ?? null });
+    return send(response, 200, { repository: adapter.repository, commit: adapter.commit, model: configuredModel ?? null, execution: "local" });
   }
   if (url.pathname === "/api/runs" && request.method === "GET") {
     return send(response, 200, (await Promise.all((await list()).map(reconcile))).map(shape));
@@ -116,7 +116,7 @@ function clientFile(request: IncomingMessage, response: ServerResponse) {
   if (!file.startsWith(dist + sep)) return send(response, 404, { error: "File not found." });
   const contentTypes: Record<string, string> = {
     ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css",
-    ".svg": "image/svg+xml", ".woff2": "font/woff2", ".woff": "font/woff",
+    ".png": "image/png", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".woff": "font/woff",
   };
   void stat(file).then((entry) => {
     if (!entry.isFile()) return send(response, 404, { error: "File not found." });

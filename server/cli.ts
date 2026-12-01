@@ -1,12 +1,13 @@
-import { readFile, writeFile } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { parseInput, stageLabels } from "../shared/contracts.ts";
 import type { Run, Stage } from "../shared/contracts.ts";
 import { root } from "./adapter.ts";
-import { exportPackage, packageId } from "./export.ts";
+import { exportPackage } from "./export.ts";
 import { execute, newRun } from "./runner.ts";
 import { sampleInputs } from "./seeds.ts";
-import { get, list, save, shape } from "./store.ts";
+import { bundledRuns, get, list, save, shape } from "./store.ts";
+import { bundleSubmission, writeSubmission } from "./submission.ts";
 
 async function runTask(run: Run, source?: Run, directory?: string) {
   let previous: Stage | undefined;
@@ -59,23 +60,15 @@ async function main() {
       await runTask(run, undefined, join(root, "samples"));
       if (run.stage !== "validated") break;
     }
-  } else if (action === "submission") {
-    const destination = resolve(id ?? ".");
-    const tasks = [];
-    for (const run of (await list()).filter((value) => value.mode === "sample")) {
-      await exportPackage(run, join(destination, "generated_tasks"));
-      const usages = run.attempts.flatMap((attempt) => attempt.usage);
-      tasks.push({ instance_id: packageId(run), model: run.model,
-        wall_seconds: (Date.parse(run.updatedAt) - Date.parse(run.createdAt)) / 1000,
-        model_calls: usages.length, attempts: run.attempts.length,
-        n_input_tokens: usages.reduce((sum, usage) => sum + usage.input, 0),
-        n_output_tokens: usages.reduce((sum, usage) => sum + usage.output, 0),
-        n_cache_tokens: usages.reduce((sum, usage) => sum + usage.cache, 0) });
+  } else if (action === "submission" || action === "bundle") {
+    const runs = args.length ? await Promise.all(args.map(sourceRun)) : await bundledRuns();
+    if (action === "submission") {
+      await writeSubmission(runs, resolve(id ?? "."));
+    } else {
+      console.log(await bundleSubmission(runs, id ?? ".foundry/task-foundry-submission.tar.gz"));
     }
-    if (!tasks.length) throw new Error("Generate samples first.");
-    await writeFile(join(destination, "pipeline_run.json"), JSON.stringify({ pipeline: "task-foundry/0.1.0", tasks }, null, 2) + "\n");
   } else {
-    throw new Error("Commands: list, generate <rule|transition|view> <intent>, replay <run ID|manifest.json>, export <run ID> [directory], samples, submission [directory]. Add --logs to show full validation logs.");
+    throw new Error("Commands: list, generate <rule|transition|view> <intent>, replay <run ID|manifest.json>, export <run ID> [directory], samples, submission [directory] [run IDs or manifest paths], bundle [file.tar.gz] [run IDs or manifest paths]. Add --logs to show full validation logs.");
   }
 }
 

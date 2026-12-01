@@ -2,7 +2,8 @@ import { createHash } from "node:crypto";
 import { chmod, copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { checkId } from "../shared/contracts.ts";
+import { checkId, patterns, variants } from "../shared/contracts.ts";
+import type { Variant } from "../shared/contracts.ts";
 import type { Run } from "../shared/contracts.ts";
 import { adapter } from "./adapter.ts";
 import { requireCommand } from "./process.ts";
@@ -17,7 +18,9 @@ export function packageId(run: Run) {
 export async function exportPackage(run: Run, destination: string) {
   const attempt = run.attempts.at(-1);
   const task = attempt?.task;
-  if (run.stage !== "validated" || !task || !attempt.results.base) {
+  if (run.stage !== "validated" || !task || attempt.failure || run.commit !== adapter.commit ||
+      run.repository !== adapter.repository || !Object.hasOwn(patterns, run.input.pattern) ||
+      (Object.keys(variants) as Variant[]).some((variant) => !attempt.results[variant]?.tests.length || attempt.results[variant]?.error)) {
     throw new Error("Only validated runs can be exported.");
   }
   const id = packageId(run);
@@ -58,7 +61,7 @@ reward = 0.0
     "tests/test_patch.diff": task.patches.tests,
     "tests/feature_tests.json": JSON.stringify(task.checks.map((check) => checkId(check.name)), null, 2) + "\n",
     "tests/fail_to_pass.json": JSON.stringify(task.checks.filter((check) => check.baseline === "fail").map((check) => checkId(check.name)), null, 2) + "\n",
-    "tests/pass_to_pass.json": JSON.stringify(attempt.results.base.tests.filter((test) => test.suite === "regression" && test.status === "pass").map((test) => test.id), null, 2) + "\n",
+    "tests/pass_to_pass.json": JSON.stringify(attempt.results.base!.tests.filter((test) => test.suite === "regression" && test.status === "pass").map((test) => test.id), null, 2) + "\n",
     "environment/Dockerfile": await readFile(join(adapter.harness, "Dockerfile"), "utf8") + `
 RUN git init && git remote add origin ${adapter.remote} \\
     && git fetch --depth 1 origin ${run.commit} && git checkout --detach FETCH_HEAD \\

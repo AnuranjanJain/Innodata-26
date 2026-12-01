@@ -62,6 +62,7 @@ export type Run = {
   attempts: Attempt[];
 };
 export type RunSummary = Pick<Run, "id" | "input" | "stage" | "mode" | "createdAt"> & { title: string };
+export type WorkspaceConfig = { model: string | null; repository: string; commit: string; execution: "local" | "preview"; bundleUrl?: string };
 
 export const featurePath = "tests/test_task_foundry.py";
 export function checkId(name: string) { return featurePath + "::" + name; }
