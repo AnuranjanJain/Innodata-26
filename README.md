@@ -4,7 +4,7 @@
 
 Built for Innodata Track 1 · Coding Task Factory
 
-[Judge walkthrough](#judge-walkthrough) · [Watch the demos](#watch-it-work) · [Run locally](#run-locally) · [Submission status](#submission-status)
+[Live workspace](https://task-foundry-innodata.vercel.app) · [Download judge bundle](https://task-foundry-innodata.vercel.app/review-data/task-foundry-submission.tar.gz) · [Judge walkthrough](#judge-walkthrough) · [Run locally](#run-locally)
 
 ![Task Foundry Workbench with a real sample validation, generation controls, and links to review each variant](docs/media/workbench-home.png)
 
