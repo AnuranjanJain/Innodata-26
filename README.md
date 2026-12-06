@@ -1,102 +1,105 @@
-<div align="center">
+<h1 align="center">
+  <img src="docs/media/readme-banner.svg" alt="Task Foundry" width="1080">
+</h1>
 
-# Task Foundry
+<p align="center">
+  Task Foundry turns a feature request into a coding task with requirements, a reference patch, and tests that distinguish missing, correct, and partially correct implementations.
+</p>
 
-### A tested task factory for real software repositories
+<p align="center">
+  <a href="https://task-foundry-innodata.vercel.app"><strong>Open workbench</strong></a>
+  · <a href="https://task-foundry-innodata.vercel.app/demo/task-foundry.mp4">Watch the demo</a>
+  · <a href="https://task-foundry-innodata.vercel.app/review-data/task-foundry-submission.tar.gz">Download judge bundle</a>
+  · <a href="https://task-foundry-innodata.vercel.app/demo/task-foundry-submission.pdf">Solution deck</a>
+</p>
 
-Turn a feature request into a Harbor task with requirements, a reference patch, feature tests, and regression checks. Review the evidence across the untouched baseline, working solution, and a deliberate mistake.
+## Track 1 validation
 
-**Innodata AI Hackathon · Track 1 — Coding Task Factory**
+For Innodata’s Coding Task Factory track, Task Foundry uses **Pallets Click**, one of the three designated repositories. All five packages start from **Click 8.5.1** at the verified commit `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`, recorded in each `task.toml`. [Pinned commit][baseline] · [Participant guide][guide]
 
-[Open the workspace](https://task-foundry-innodata.vercel.app) · [Watch the demo](https://task-foundry-innodata.vercel.app/demo/task-foundry.mp4) · [Download the judge bundle](https://task-foundry-innodata.vercel.app/review-data/task-foundry-submission.tar.gz)
+| Generated task | What it adds | Harbor `nop` | Harbor `oracle` | Local mistake | Regressions |
+| --- | --- | ---: | ---: | ---: | ---: |
+| [Choice whitespace][choice] | Opt-in trimming around CLI choices | 0.0 | 1.0 | 0.5 | 110 |
+| [Scoped context][context] | Temporary context objects with nested state restoration | 0.0 | 1.0 | 0.5 | 30 |
+| [Mixed output lines][streams] | Ordered lines from captured terminal output | 0.0 | 1.0 | 0.5 | 44 |
+| [Command aliases][aliases] | Alternate command names with one canonical help entry | 0.0 | 1.0 | 0.5 | 119 |
+| [Parameter provenance][source] | Query resolved values by parameter source | 0.0 | 1.0 | 0.5 | 76 |
 
-</div>
+**Harbor 0.25.0 and Docker 28.5.1 completed 10 trials with zero errors.** The untouched baseline failed all feature checks, and the reference passed them all. Both Harbor jobs passed all **379** upstream regression checks in the matrix. The local mistake column shows the reward from the exported verifier when the deliberate patch passed one of two feature checks. [Harbor results](evidence/harbor-results.json) · [Local validation evidence](evidence/README.md)
 
----
+## See how a task is graded
 
-## Track 1, verified
+Open a saved run to compare the three variants, follow a failed assertion to its requirement, and read the original pytest output. The public workbench serves recorded evidence. The local runner generates and replays tasks.
 
-The submission uses **Pallets Click**, one of the three repositories designated by the hackathon. Every generated package starts from the verified Click 8.5.1 release commit, `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`. We built five distinct feature tasks from this single baseline and packaged them in Harbor 0.25 format.
-
-| Harbor 0.25.0 check | Result |
-| --- | ---: |
-| Baseline (`nop`) reward | **0.0 / 5 tasks** |
-| Reference (`oracle`) reward | **1.0 / 5 tasks** |
-| Docker trials | **10 completed · 0 errors** |
-| Upstream regression checks | **379 passed in each job** |
-
-Task packages include the feature instructions, pinned environment, reference solution, feature tests, and regression tests. The full commit, task definitions, and trial results are in the repository and judge bundle.
+[![Review workspace showing a deliberate failure and its linked requirement](docs/media/task-review-workspace.png)][failed-run]
 
 <details>
-<summary>See the five generated feature tasks</summary>
+<summary><strong>Trace a failed test to its requirement</strong> · 10 seconds</summary>
 
-| Feature | Behavior |
+![A Click review run highlights a failed requirement, compares the three variants, and opens the test matrix](docs/media/readme-review.gif)
+
+</details>
+
+<details>
+<summary><strong>Generate and replay a task</strong> · 13 seconds</summary>
+
+![The local workbench generates a stderr line view, validates it, and replays the saved run](docs/media/readme-generate.gif)
+
+</details>
+
+## From intent to Harbor package
+
+The generator turns a structured feature request into requirements, feature tests, a reference patch, and a deliberate mistake. The runner checks the baseline, reference, and mistake in clean checkouts, saves the test results, and exports the validated run. The five submitted packages use deterministic guided templates. The optional model integration was exercised with stubbed responses. [Technical report](docs/technical-report.md)
+
+| Harbor package component | Contents |
 | --- | --- |
-| Choice whitespace | Opt in to trimming whitespace around CLI choices |
-| Scoped context state | Replace a context object temporarily and restore nested state |
-| Mixed output lines | Read ordered lines from captured standard output and error |
-| Command aliases | Add alternate command names without duplicate help entries |
-| Parameter provenance | Inspect resolved parameters by their source |
+| `task.toml` | Task metadata, Click baseline, and expected rewards |
+| `instruction.md` | Feature requirements and acceptance criteria |
+| `environment/` | Dockerfile and pinned test dependencies |
+| `solution/` | Reference patch and script to apply it |
+| `tests/` | Feature and regression lists, runner, and reward calculation |
 
-</details>
+## Run it locally
 
-## The review workspace
-
-Compare task variants, inspect linked assertions and requirements, search test logs, replay saved runs, and export validated Harbor packages.
-
-![Task Foundry workspace with the validation matrix and linked test evidence](docs/media/task-review-workspace.png)
+With Node.js 22.18 or newer, run `npm ci` and `npm run dev`, then open [the local workbench](http://127.0.0.1:5173). Saved runs are available immediately.
 
 <details>
-<summary>Watch the task review and generation walkthroughs</summary>
+<summary><strong>Set up the Click runner and generate a task</strong></summary>
 
-**Trace a failing assertion to its requirement**
-
-![Reviewing a failing test and comparing task variants](docs/media/trace-a-test-failure.gif)
-
-**Generate and replay a task**
-
-![Generating a guided task, validating it, and replaying the saved run](docs/media/generate-and-replay.gif)
-
-</details>
-
-## Run locally
-
-The review workspace starts with the saved sample runs. To generate or replay tasks, install Node.js 22.18+, Git, and Python 3.12, then clone the verified Click baseline and install its test dependencies.
+With Git and Python 3.12 installed, run these commands from the repository root.
 
 ```sh
-npm ci
 mkdir -p .foundry
-git clone --depth 1 --branch 8.5.1 \
-  https://github.com/pallets/click.git .foundry/click
+git clone --depth 1 --branch 8.5.1 https://github.com/pallets/click.git .foundry/click
+test "$(git -C .foundry/click rev-parse HEAD)" = cf19179e8e2fd54c601378cec9e0d21bb12b6fb1
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r harness/requirements.txt -e .foundry/click
-npm run dev
+npm run foundry -- generate view "Expose captured stderr as lines, preserving empty lines."
 ```
 
-Open [http://127.0.0.1:5173](http://127.0.0.1:5173). To rerun the bundled variants and build an archive:
+Run `npm run verify:submission` to check all 15 local variants. Run `npm run foundry -- bundle` to create the judge archive.
 
-```sh
-npm run verify:submission
-npm run foundry -- bundle .foundry/task-foundry-submission.tar.gz
-```
+</details>
 
-Harbor verification requires Docker and Harbor 0.25.x. From the repository root, run the baseline and reference checks:
+<details>
+<summary><strong>Reproduce the Harbor trials</strong></summary>
+
+With Docker running and Harbor 0.25.x installed, run both jobs from the repository root.
 
 ```sh
 harbor run -p generated_tasks -a nop -k 1 -o .foundry/harbor -y
 harbor run -p generated_tasks -a oracle -k 1 -o .foundry/harbor -y
 ```
 
-## Built with
+</details>
 
-**Task pipeline** TypeScript · Node.js · Git<br>
-**Task environments** Python · pytest · Harbor · Docker<br>
-**Review workspace** React · Vite · Tailwind CSS · daisyUI
+**Pipeline** TypeScript, Node.js, Git · **Validation** Python, pytest, Docker, Harbor · **Workbench** React, Vite, Tailwind CSS, daisyUI
 
----
-
-<div align="center">
-
-[Technical report](docs/technical-report.md) · [Validation evidence](evidence/README.md) · [Hackathon participant guide](https://docs.google.com/document/d/1dk_C057AJFQsL5UzmNZ1YoQB7AWSml7go0NUrX-UrCM/edit)
-
-</div>
+[baseline]: https://github.com/pallets/click/commit/cf19179e8e2fd54c601378cec9e0d21bb12b6fb1
+[guide]: https://docs.google.com/document/d/1dk_C057AJFQsL5UzmNZ1YoQB7AWSml7go0NUrX-UrCM/edit
+[failed-run]: https://task-foundry-innodata.vercel.app/?run=sample-01-rule&variant=mistake
+[choice]: generated_tasks/pallets__click-trim-whitespace-in-choices-edd6f670/
+[context]: generated_tasks/pallets__click-temporarily-replace-a-context-object-eeab3722/
+[streams]: generated_tasks/pallets__click-expose-mixed-terminal-output-as-lines-e8158e85/
+[aliases]: generated_tasks/pallets__click-register-command-aliases-without-duplicate-help-afe76453/
+[source]: generated_tasks/pallets__click-inspect-resolved-parameters-by-source-402d6233/
