@@ -1,0 +1,11 @@
+Task Foundry turns feature ideas into testable coding tasks for Pallets Click.
+
+Choose a workflow and inspect the requirement, reference patch, and tests. The validation matrix compares a clean starting repository, the reference solution, and a deliberate mistake. Each result links to the assertion and requirement behind it.
+
+Open the terminal log to inspect the test output. Select a failed check to trace the problem, then compare the three task variants side by side.
+
+Now generate a fresh task. Guided generation creates its files from the verified Click baseline. The runner checks the feature tests and existing regression tests in clean variants. Replay the saved run to reproduce the results.
+
+Finally, export the Harbor task package with its instructions, Docker environment, reference solution, and grading tests. The review workspace also includes validation logs and the complete judge bundle.
+
+Task Foundry. Five feature tasks, verified in Harbor, ready to review.
