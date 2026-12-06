@@ -3,5 +3,5 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vite";
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  server: { watch: { ignored: ["**/.foundry/**", "**/samples/**", "**/generated_tasks/**", "**/evidence/**"] } },
+  server: { watch: { ignored: ["**/.foundry/**", "**/dist-preview/**", "**/samples/**", "**/generated_tasks/**", "**/evidence/**"] } },
 });

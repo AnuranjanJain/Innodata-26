@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import {
   Activity, AlertTriangle, Clipboard, CircleCheck, Command, FileStack, GitFork, History, LayoutDashboard, Layers2, LoaderCircle,
@@ -6,10 +6,29 @@ import {
 } from "lucide-react";
 import { patterns, stageLabels, variants } from "../shared/contracts.ts";
 import type { Input, Pattern, Run, RunSummary, Variant, WorkspaceConfig } from "../shared/contracts.ts";
-import Review from "./Review.tsx";
-import TerminalView from "./Terminal.tsx";
+import { featuredEvidence } from "../shared/preview.ts";
+import type { PreviewBootstrap } from "../shared/preview.ts";
 import Workbench, { FoundryMark } from "./Workbench.tsx";
 import { finished, Modal, modeLabels, patternIcons, RunStatus } from "./ui.tsx";
+
+const Review = lazy(() => import("./Review.tsx"));
+const TerminalView = lazy(() => import("./Terminal.tsx"));
+
+function readPreview() {
+  const script = document.getElementById("foundry-preview");
+  if (!script?.textContent) return undefined;
+  try {
+    return JSON.parse(script.textContent) as PreviewBootstrap;
+  } catch {
+    return undefined;
+  }
+}
+
+function LoadingReview() {
+  return <div className="skeleton-screen" role="status" aria-label="Loading review">
+    <div /><div /><div /><span className="sr-only">Loading review…</span>
+  </div>;
+}
 
 type Location = { screen: "home" | "review" | "history" | "terminal"; id: string; variant: Variant; attempt?: number };
 const setupCommands = [
@@ -153,12 +172,13 @@ function GenerateDialog({ pattern, intent, model, busy, error, onPattern, onInte
 }
 
 export default function App() {
+  const [bootstrap] = useState(readPreview);
   const [location, setLocation] = useState(readLocation);
-  const [runs, setRuns] = useState<RunSummary[]>([]);
+  const [runs, setRuns] = useState<RunSummary[]>(() => bootstrap?.runs ?? []);
   const [run, setRun] = useState<Run>();
-  const [config, setConfig] = useState<WorkspaceConfig>();
+  const [config, setConfig] = useState<WorkspaceConfig | undefined>(bootstrap?.config);
   const [dialog, setDialog] = useState<"generate" | "search" | "drawer" | "setup">();
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!bootstrap);
   const [listError, setListError] = useState("");
   const [runError, setRunError] = useState("");
   const [actionError, setActionError] = useState("");
@@ -181,6 +201,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    if (bootstrap) return;
     let live = true;
     let recorded = false;
     let timer: number;
@@ -200,12 +221,13 @@ export default function App() {
     void api<WorkspaceConfig>("config").then((value) => {
       recorded = value.execution === "preview";
       if (live) setConfig(value);
-    }).catch(() => {}).finally(() => { if (live) void refresh(); });
+    }).catch(() => {});
+    void refresh();
     return () => { live = false; clearTimeout(timer); };
-  }, []);
+  }, [bootstrap]);
 
   useEffect(() => {
-    if (!selected || screen === "history") return;
+    if (!selected || screen === "history" || (screen === "home" && bootstrap)) return;
     let live = true;
     let timer: number;
     setRunError("");
@@ -224,7 +246,7 @@ export default function App() {
     };
     void poll();
     return () => { live = false; clearTimeout(timer); };
-  }, [selected, screen]);
+  }, [selected, screen, bootstrap]);
 
   useEffect(() => {
     function shortcut(event: globalThis.KeyboardEvent) {
@@ -381,7 +403,8 @@ export default function App() {
           {actionError && <button className="icon-btn" aria-label="Dismiss error" onClick={() => setActionError("")}><X size={16} /></button>}
           {runError && selected !== runs[0]?.id && runs[0] && <button className="action small" onClick={() => open(runs[0].id)}>Open sample</button>}
         </div>}
-        {screen === "home" ? <Workbench featured={current} runs={runs} bundleUrl={config?.bundleUrl} canGenerate={canExecute} onGenerate={showGenerator} onReview={open} onTerminal={openTerminal} onHistory={() => navigate("history")} />
+        <Suspense fallback={<LoadingReview />}>
+        {screen === "home" ? <Workbench featured={current ? featuredEvidence(current) : bootstrap?.featured} runs={runs} bundleUrl={config?.bundleUrl} canGenerate={canExecute} onGenerate={showGenerator} onReview={open} onTerminal={openTerminal} onHistory={() => navigate("history")} />
           : screen === "history" ? <HistoryView runs={runs} onOpen={open} loading={loading} />
           : current ? screen === "terminal" ? <TerminalView key={current.id} run={current} runs={runs} variant={variant} attemptNumber={location.attempt}
             onRun={openTerminal} onVariant={(next) => go({ ...location, id: selected, variant: next }, true)}
@@ -390,9 +413,9 @@ export default function App() {
             onVariant={(next) => go({ ...location, id: selected, variant: next }, true)}
             onAttempt={(attempt) => go({ ...location, id: selected, attempt }, true)}
             onReplay={() => void submit({ replayId: current.id })} onLogs={(attempt) => openTerminal(current.id, variant, attempt)} onCopy={copy} />
-          : loading || selected && !runError ? <div className="skeleton-screen" role="status" aria-label="Loading review">
-            <div /><div /><div /><span className="sr-only">Loading review…</span></div>
+          : loading || selected && !runError ? <LoadingReview />
           : !runError && !listError && <div className="empty-state"><FileStack size={28} /><strong>No tasks yet</strong><button className="action primary" onClick={() => setDialog("generate")}><Plus size={18} /> Generate a task</button></div>}
+        </Suspense>
       </main>
     </div>
     {dialog === "drawer" && <Modal kind="drawer" title="Workspace navigation" onClose={() => setDialog(undefined)}><div className="drawer-rail">{rail()}</div></Modal>}

@@ -5,7 +5,8 @@ import {
   History, Layers3, Plus, Terminal,
 } from "lucide-react";
 import { patterns, variants } from "../shared/contracts.ts";
-import type { Run, RunSummary, Variant } from "../shared/contracts.ts";
+import type { RunSummary, Variant } from "../shared/contracts.ts";
+import type { FeaturedEvidence } from "../shared/preview.ts";
 import { finished, modeLabels, patternIcons, RunStatus } from "./ui.tsx";
 
 const keys = Object.keys(variants) as Variant[];
@@ -41,21 +42,10 @@ function Reveal({ children }: { children: ReactNode }) {
   return <div className="reveal" ref={ref}>{children}</div>;
 }
 
-function outcome(run: Run | undefined, variant: Variant) {
-  const result = run?.attempts.at(-1)?.results[variant];
-  if (!result) return { tone: "muted", label: "No results yet" };
-  if (result.error) return { tone: "error", label: "Infrastructure error" };
-  const failures = result.tests.filter((test) => test.status === "fail").length;
-  const skipped = result.tests.filter((test) => test.status === "skip").length;
-  return failures ? { tone: "error", label: `${failures} failed` }
-    : { tone: "pass", label: skipped > 0 ? "Passed with skips" : "All checks passed" };
-}
-
 export default function Workbench({ featured, runs, bundleUrl, canGenerate, onGenerate, onReview, onTerminal, onHistory }: {
-  featured?: Run; runs: RunSummary[]; bundleUrl?: string; canGenerate: boolean; onGenerate: () => void;
+  featured?: FeaturedEvidence; runs: RunSummary[]; bundleUrl?: string; canGenerate: boolean; onGenerate: () => void;
   onReview: (id: string, variant?: Variant) => void; onTerminal: (id: string) => void; onHistory: () => void;
 }) {
-  const task = featured?.attempts.at(-1)?.task;
   const samples = runs.filter((item) => item.mode === "sample");
   const recent = runs.filter((item) => item.mode !== "sample").slice(0, 4);
   const validated = runs.filter((item) => item.stage === "validated").length;
@@ -79,7 +69,7 @@ export default function Workbench({ featured, runs, bundleUrl, canGenerate, onGe
     <section className="workbench-hero" aria-labelledby="workbench-title"
       onPointerMove={moveCursor} onPointerLeave={hideCursor} onBlur={hideCursor}>
       <div className="hero-grid" aria-hidden="true" />
-      <div className="hero-copy enter">
+      <div className="hero-copy">
         <div className="hero-identity"><FoundryMark /><span>Innodata<br /><strong>Track 1 · Coding Task Factory</strong></span></div>
         <h1 id="workbench-title">Task Foundry<span>.</span></h1>
         <p>Generate coding tasks, compare implementations, and trace test failures back to the requirement they check.</p>
@@ -92,10 +82,10 @@ export default function Workbench({ featured, runs, bundleUrl, canGenerate, onGe
       <div className="hero-preview enter">
         <div className="hero-preview-bar"><Terminal size={17} /><span>Sample validation</span>{featured && <code>{featured.commit.slice(0, 7)}</code>}</div>
         <div className="hero-preview-content">
-          <h2>{task?.title ?? "Loading sample…"}</h2>
+          <h2>{featured?.title ?? "Loading sample…"}</h2>
           {keys.map((key) => {
             const Icon = variantIcons[key];
-            const verdict = outcome(featured, key);
+            const verdict = featured?.outcomes[key] ?? { tone: "muted", label: "No results yet" };
             return <button key={key} type="button" className="hero-verdict" disabled={!featured} onClick={() => featured && onReview(featured.id, key)}>
               <Icon size={17} /><span>{variants[key]}</span><strong className={verdict.tone}>{verdict.label}</strong>
             </button>;
@@ -118,7 +108,7 @@ export default function Workbench({ featured, runs, bundleUrl, canGenerate, onGe
         <div className="home-variants">
           {keys.map((key) => {
             const Icon = variantIcons[key];
-            const verdict = outcome(featured, key);
+            const verdict = featured?.outcomes[key] ?? { tone: "muted", label: "No results yet" };
             return <button className="home-variant" key={key} onClick={() => featured && onReview(featured.id, key)} disabled={!featured}>
               <span className={`variant-icon ${key}`}><Icon size={20} /></span>
               <h3>{variants[key]}</h3>

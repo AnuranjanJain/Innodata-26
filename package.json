@@ -8,15 +8,15 @@
     "start": "node --env-file-if-exists=.env server/api.ts",
     "build": "tsc --noEmit && vite build",
     "foundry": "node --env-file-if-exists=.env server/cli.ts",
-    "build:preview": "npm run build && node server/preview.ts",
+    "build:preview": "tsc --noEmit && vite build --outDir dist-preview && node server/preview.ts",
     "verify:submission": "node --env-file-if-exists=.env server/verify-submission.ts"
   },
   "dependencies": {
-    "@fontsource/geist": "^5.2.0",
+    "@fontsource-variable/geist": "^5.3.0",
     "@fontsource/ibm-plex-mono": "^5.2.0",
+    "lucide-react": "^0.577.0",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "lucide-react": "^0.577.0"
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.0.0",

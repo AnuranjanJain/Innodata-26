@@ -6,3 +6,4 @@ dist/
 .foundry/
 .vercel/
 __pycache__/
+dist-preview/

@@ -7,3 +7,4 @@ docs/
 generated_tasks/
 evidence/*.mp4
 evidence/*.png
+dist-preview/

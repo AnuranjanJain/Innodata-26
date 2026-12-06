@@ -1,22 +1,22 @@
 # Task Foundry
 
-**A coding-task generator with a workspace for reviewing what the tests proved.**
+**Generate coding tasks and verify that their tests catch the behavior they claim to check.**
 
 Built for Innodata Track 1 · Coding Task Factory
 
-[Live workspace](https://task-foundry-innodata.vercel.app) · [Download judge bundle](https://task-foundry-innodata.vercel.app/review-data/task-foundry-submission.tar.gz) · [Judge walkthrough](#judge-walkthrough) · [Run locally](#run-locally)
+[Live workspace](https://task-foundry-innodata.vercel.app) · [Download judge bundle](https://task-foundry-innodata.vercel.app/review-data/task-foundry-submission.tar.gz) · [Validation results](#sample-tasks-and-results) · [Run locally](#run-locally)
 
-![Task Foundry Workbench with a real sample validation, generation controls, and links to review each variant](docs/media/workbench-home.png)
-
-Task Foundry turns a feature intent into requirements, tests, and a reference patch for a pinned codebase. It also creates a deliberate mistake so reviewers can see whether a test catches the intended regression. Open the Workbench sample to see why a tab-padded CLI choice was rejected and which requirement the failure checks.
+Task Foundry turns a feature intent into a spec, tests, and a reference patch. Each package also includes a deliberately flawed variant that tests whether a specific assertion detects the intended mistake. The judge bundle contains **3 distinct tasks**, **9 checked variants**, and the reproducible evidence from **184 regression checks** across the three suites.
 
 ---
 
 ## Judge walkthrough
 
-1. Open **Review a sample** and select **Test matrix**. Each cell opens the recorded assertion for that variant. The whitespace sample shows the reference passing and the deliberate mistake failing the tab-padding check.
-2. Open **Logs** to see the original pytest output, or select **Export** to download that task's package.
-3. Use **Download judge bundle** in the hosted Workbench to get the three distinct samples, runnable source, full run manifests, and a validation summary. The hosted viewer serves bundled evidence. Run the pipeline locally to generate or replay tasks.
+1. **Inspect a failure.** Open the whitespace task and find `REQ-02`. The deliberate patch rejects a tab-padded choice that the reference accepts. [Open the failing variant](https://task-foundry-innodata.vercel.app/?run=sample-01-rule&variant=mistake)
+2. **Compare evidence.** Select **Test matrix** to see the same assertion across the starting repo, reference, and deliberate mistake. Open **Logs** for the original pytest output or **Export** for the task package.
+3. **Reproduce the result.** Download the judge bundle for the runnable source, manifests, and validation summary. The hosted viewer serves recorded evidence. The local runner generates and replays tasks. [Download the judge bundle](https://task-foundry-innodata.vercel.app/review-data/task-foundry-submission.tar.gz)
+
+![Task Foundry Workbench showing the recorded verdict for each sample variant](docs/media/workbench-home.png)
 
 Rebuild the same bundle locally, or supply a destination filename followed by the validated run IDs or manifest paths you want to submit.
 
@@ -27,6 +27,19 @@ npm run foundry -- bundle .foundry/task-foundry-submission.tar.gz
 
 The verification command replays each bundled sample and independently runs its exported Python verifier on fresh checkouts. The expected rewards are `0.0` for the starting repo, `1.0` for the reference, and `0.5` for the deliberate mistake in these three samples.
 
+### Workbench performance
+
+Lighthouse 13.7.0 mobile audits of the previous and updated production previews used the same local server and gzip settings. The audit started at the Workbench with an empty browser cache.
+
+| Metric | Previous build | Updated build |
+| --- | ---: | ---: |
+| Performance score | 96 | 100 |
+| Largest Contentful Paint | 0.9 s | 0.8 s |
+| Cumulative Layout Shift | 0.126 | 0 |
+| Total transferred | 172 KiB | 137 KiB |
+
+The hosted build embeds the Workbench catalog and summary so it can render immediately. It fetches full run evidence and loads the review and terminal code when opened. The Vercel preview builds into `dist-preview/`. The local runner serves `dist/`.
+
 ---
 
 ## Watch it work
@@ -35,7 +48,12 @@ The verification command replays each bundled sample and independently runs its 
 
 Jump from the failed assertion to its requirement, switch between the starting repo, reference, and deliberate mistake, then inspect the feature-test patch and logs.
 
+<details>
+<summary>Play the failure-review recording</summary>
+
 ![Animation of the reviewer opening a linked requirement, comparing variants, and inspecting the feature-test patch and logs](docs/media/trace-a-test-failure.gif)
+
+</details>
 
 The dedicated **Terminal** shows the original pytest output with line numbers and highlights passing checks in green and failures in red. Select a run and variant, then search, filter, wrap long lines, switch to plain text, or download the original log.
 
@@ -45,7 +63,12 @@ The dedicated **Terminal** shows the original pytest output with line numbers an
 
 Enter a fresh request for a line-by-line view of captured stderr. Guided mode builds and validates the package, then **Replay** runs the same checks from clean checkouts.
 
+<details>
+<summary>Play the guided generation and replay recording</summary>
+
 ![Animation of a fresh guided request progressing through validation, followed by replay of the saved run](docs/media/generate-and-replay.gif)
+
+</details>
 
 <details>
 <summary>See the review workspace, run history, and mobile layout</summary>
@@ -162,4 +185,4 @@ The local API uses `POST /api/runs` for generation and replay, `GET /api/runs` f
 
 ## Submission status
 
-The three bundled packages passed the local verifier. The GIFs show a real **guided** generation and replay. Model integration has been exercised with stubbed responses. The registered Track 1 kit, an approved-provider run, and Docker/Harbor self-checks still need confirmation. The exporter currently follows a public Harbor kit mirror. [Official event FAQ](https://hack2skill.com/event/innodata/?sectionid=6aee18049be15aea6703ac81) · [Mirrored Harbor interface](https://raw.githubusercontent.com/bananadonn/InnnodataHack2026/main/kit/docs/harbor_task_interface.md)
+The bundled tasks use guided templates. On **December 6, 2026**, all three passed fresh-checkout validation with the exported Python verifier. The model integration has been exercised with stubbed responses. The registered Track 1 kit, an approved-provider run, and Docker/Harbor self-checks remain unverified. The exporter follows the public Harbor kit mirror. [Official event FAQ](https://hack2skill.com/event/innodata/?sectionid=6aee18049be15aea6703ac81) · [Mirrored Harbor interface](https://raw.githubusercontent.com/bananadonn/InnnodataHack2026/main/kit/docs/harbor_task_interface.md)

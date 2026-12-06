@@ -2,11 +2,23 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
   "buildCommand": "npm run build:preview",
-  "outputDirectory": "dist",
+  "outputDirectory": "dist-preview",
   "rewrites": [
-    { "source": "/api/config", "destination": "/review-data/config.json" },
-    { "source": "/api/runs", "destination": "/review-data/runs.json" },
-    { "source": "/api/runs/:id/export", "destination": "/review-data/packages/:id.tar.gz" },
-    { "source": "/api/runs/:id", "destination": "/review-data/runs/:id.json" }
+    {
+      "source": "/api/config",
+      "destination": "/review-data/config.json"
+    },
+    {
+      "source": "/api/runs",
+      "destination": "/review-data/runs.json"
+    },
+    {
+      "source": "/api/runs/:id/export",
+      "destination": "/review-data/packages/:id.tar.gz"
+    },
+    {
+      "source": "/api/runs/:id",
+      "destination": "/review-data/runs/:id.json"
+    }
   ]
 }
