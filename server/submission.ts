@@ -44,7 +44,8 @@ export async function writeSubmission(runs: Run[], destination: string) {
 const sourceEntries = [
   "index.html", "package.json", "package-lock.json", "tsconfig.json", "vite.config.ts", "vercel.json",
   "src", "server", "shared", "public", "harness", "samples",
-  "evidence/live-stderr-run.json", "evidence/local-verifier.txt", "docs/technical-report.md",
+  "evidence/live-stderr-run.json", "evidence/local-verifier.txt", "evidence/harbor-results.json",
+  "docs/technical-report.md",
 ];
 
 function report(runs: Run[]) {

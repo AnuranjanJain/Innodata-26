@@ -4,7 +4,7 @@
 
 Built for Innodata Track 1 · Coding Task Factory
 
-[Live workspace](https://task-foundry-innodata.vercel.app) · [Download judge bundle](https://task-foundry-innodata.vercel.app/review-data/task-foundry-submission.tar.gz) · [Demo video](https://task-foundry-innodata.vercel.app/demo/task-foundry.mp4) · [Validation results](#sample-tasks-and-results) · [Run locally](#run-locally)
+[Live workspace](https://task-foundry-innodata.vercel.app) · [Download judge bundle](https://task-foundry-innodata.vercel.app/review-data/task-foundry-submission.tar.gz) · [Demo video](https://task-foundry-innodata.vercel.app/demo/task-foundry.mp4) · [Submission slides](https://task-foundry-innodata.vercel.app/demo/task-foundry-submission.pdf) · [Run locally](#run-locally)
 
 Task Foundry turns a feature intent into a spec, tests, and a reference patch. Each package also includes a deliberately flawed variant that tests whether a specific assertion detects the intended mistake. The judge bundle contains **5 distinct tasks**, **15 checked variants**, and reproducible evidence from **379 regression checks** across the five tasks.
 
@@ -187,7 +187,7 @@ The local API uses `POST /api/runs` for generation and replay, `GET /api/runs` f
 
 ## Submission status
 
-The official Track 1 guide specifies five substantive tasks and Harbor 0.25.x. The five bundled tasks use guided templates and passed the local reference, baseline, and mutation checks. The optional model integration has been exercised with stubbed responses. See the validation evidence for the measured checks and environment. [Official participant guide](https://docs.google.com/document/d/1dk_C057AJFQsL5UzmNZ1YoQB7AWSml7go0NUrX-UrCM/edit) · [Validation evidence](evidence/README.md)
+The five bundled tasks use guided templates. In Harbor 0.25.0 with Docker 28.5.1, all five scored 0.0 with the nop agent and 1.0 with the oracle. Both jobs passed all 379 task-specific regression checks and completed without errors. The local mutation checks passed, and the optional model integration was exercised with stubbed responses. [Official participant guide](https://docs.google.com/document/d/1dk_C057AJFQsL5UzmNZ1YoQB7AWSml7go0NUrX-UrCM/edit) · [Validation evidence](evidence/README.md)
 
 To rerun the Harbor baselines, start Docker, install `harbor==0.25.*`, and run these jobs from the repository root.
 

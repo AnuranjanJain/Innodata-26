@@ -4,9 +4,13 @@ All local runs used Click commit `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`, Pyt
 
 The complete upstream suite finished with **2,434 passed, 24 skipped, and one expected failure**. Click's upstream pytest configuration deselected 31,000 stress cases. This was separate from the curated regression suites used for the five packages. [Fresh checkout verification output](local-verifier.txt)
 
-## Exported verifier
+## Harbor container trials
 
-The exported verifier was run directly against clean local checkouts for all fifteen task variants. The same grading files are included in the Harbor directories. Docker and Harbor execution need a separate environment.
+Harbor 0.25.0 ran the five exported task packages in Docker 28.5.1. The nop and oracle jobs each completed five trials without errors. Every nop trial scored 0.0 and every oracle trial scored 1.0. In each job, all 379 upstream regression checks passed. The per-trial evidence records feature and regression counts, rewards, and SHA-256 digests for the corresponding package files. [Harbor results](harbor-results.json)
+
+## Local verifier and mutation checks
+
+The exported verifier was also run directly against clean local checkouts for all fifteen task variants.
 
 | Task | Starting reward | Reference reward | Mistake reward | Pass-to-pass |
 | --- | ---: | ---: | ---: | ---: |
@@ -20,7 +24,7 @@ The CLI replayed the saved Choice whitespace package. The workspace generated a 
 
 Three fault injections were checked in the CLI and browser. Each was reported as an infrastructure failure. The broken reference patch identified the reference stage and showed the Git apply rejection. The missing test dependency identified the starting repo stage and preserved the pytest collection error. The timeout identified the starting repo stage and reported the configured timeout.
 
-A stubbed model response exercised the four independent authoring requests, usage recording, and regeneration after a malformed source edit. Provider-backed generation and container execution still require the event credentials and Docker.
+A stubbed model response exercised the four independent authoring requests, usage recording, and regeneration after a malformed source edit. Provider-backed generation requires credentials for the selected model API.
 
 ## Browser checks
 

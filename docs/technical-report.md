@@ -22,7 +22,7 @@ The five tasks vary input normalization, state restoration, output representatio
 
 ## Evidence and environment
 
-Each exported package includes a pinned Dockerfile, a reference patch, an instruction document, and pytest-based fail-to-pass and pass-to-pass checks in Harbor format. The local runner additionally validates a deliberately broken patch for every task. The recorded results and downloadable judge bundle describe the validation scope and link to the evidence. [Validation evidence](https://github.com/AnuranjanJain/Innodata-26/blob/main/evidence/README.md)
+Each exported package includes a pinned Dockerfile, a reference patch, an instruction document, and pytest-based fail-to-pass and pass-to-pass checks in Harbor format. Harbor 0.25.0 and Docker 28.5.1 ran all five packages with each official agent. Every nop trial earned 0.0 and every oracle trial earned 1.0, with 379 upstream regression checks passing in each job. The local runner additionally validated a deliberately broken patch for every task. [Validation evidence](https://github.com/AnuranjanJain/Innodata-26/blob/main/evidence/README.md)
 
 Reusable components include Click, pytest, Harbor 0.25.x, Docker, Node.js, TypeScript, React, Vite, Tailwind CSS, daisyUI, and Vercel. React is used for the evidence viewer. The tasks themselves execute in Python on Click.
 

@@ -1,0 +1,210 @@
+{
+  "date": "2026-12-06",
+  "repository": "pallets/click",
+  "baseline_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "harbor_version": "0.25.0",
+  "docker_engine_version": "28.5.1",
+  "jobs": {
+    "nop": {
+      "started_at_local": "2026-12-06T16:48:58.773097",
+      "finished_at_local": "2026-12-06T16:50:25.272571",
+      "n_completed_trials": 5,
+      "n_errored_trials": 0,
+      "command": "uvx --from harbor==0.25.0 harbor run -p generated_tasks -a nop -k 1 -n 2 -y"
+    },
+    "oracle": {
+      "started_at_local": "2026-12-06T16:50:31.528487",
+      "finished_at_local": "2026-12-06T16:51:21.808963",
+      "n_completed_trials": 5,
+      "n_errored_trials": 0,
+      "command": "uvx --from harbor==0.25.0 harbor run -p generated_tasks -a oracle -k 1 -n 2 -y"
+    }
+  },
+  "tasks": {
+    "pallets__click-expose-mixed-terminal-output-as-lines-e8158e85": {
+      "nop": {
+        "trial_name": "pallets__click-expose-mixed-term__TNsGQdr",
+        "reward": 0.0,
+        "f2p_passed": 0,
+        "f2p_total": 2,
+        "p2p_passed": 44,
+        "p2p_total": 44,
+        "resolved": false
+      },
+      "oracle": {
+        "trial_name": "pallets__click-expose-mixed-term__hSbSTCu",
+        "reward": 1.0,
+        "f2p_passed": 2,
+        "f2p_total": 2,
+        "p2p_passed": 44,
+        "p2p_total": 44,
+        "resolved": true
+      },
+      "package_sha256": {
+        "environment/Dockerfile": "db345ad64eefe81b495cf75de1b65326c4c6b24359d90f0b13779b3cc7d252ff",
+        "environment/requirements.txt": "3d108d4db27376f412e5a2a8f150979663ff3850239d066432252798b567f517",
+        "instruction.md": "310254c81e9c26d713f9845c0a40dad51166f5c3abd599bcea33c1bb2294e22a",
+        "solution/patch.diff": "7b88a1d9b19fa3fb582b4ed69deb35360f21a9694bcb76ea40f3958346c3ac0c",
+        "solution/solve.sh": "c34030aa8529fc55dc24d5251695017ff4613dbe991b69a17cedbce8eb6394b9",
+        "task.toml": "2636894272b4376ecfa8acb4c6a9e7ba8e7e28753c89dc8b34ee993567db1c34",
+        "tests/fail_to_pass.json": "327f02f3b2fa42988ba1596d3b5eccc9005257964aa3750cb04c46ba2620fed2",
+        "tests/feature_tests.json": "327f02f3b2fa42988ba1596d3b5eccc9005257964aa3750cb04c46ba2620fed2",
+        "tests/grade.py": "e98847ef9f3ac2586999dc5c479705c4c745c3c188e75ed8c8ccb42c454a7db9",
+        "tests/parser.py": "0e55c1e59bfcd3100f91b06483131145d7b88051cb975f3cdbcf56c1eb71b76d",
+        "tests/pass_to_pass.json": "11fa2dea3e01a7e85425df88c497eba34976660b248f1dc32dc675b95664294d",
+        "tests/report.py": "a62fd70459a93c1bc84fe04bb2eb26314d56ba38ac70958d468d56f1e9434a80",
+        "tests/run_script.sh": "f5d1036b299045a270f2da1da9b9da82fdbdfde3b4218ce07e88a7032e6ae065",
+        "tests/test.sh": "033900fa90b8e96a8cb2dea43a8a46bde574899ece416cfdf1cbc31bcf6c3d57",
+        "tests/test_patch.diff": "e8158e859b34f1f73b04d9f92078749eb7852d3d1a0059c4a024afafd5cb5e57"
+      }
+    },
+    "pallets__click-inspect-resolved-parameters-by-source-402d6233": {
+      "nop": {
+        "trial_name": "pallets__click-inspect-resolved__ffUJhXX",
+        "reward": 0.0,
+        "f2p_passed": 0,
+        "f2p_total": 2,
+        "p2p_passed": 76,
+        "p2p_total": 76,
+        "resolved": false
+      },
+      "oracle": {
+        "trial_name": "pallets__click-inspect-resolved__4o7t9Sf",
+        "reward": 1.0,
+        "f2p_passed": 2,
+        "f2p_total": 2,
+        "p2p_passed": 76,
+        "p2p_total": 76,
+        "resolved": true
+      },
+      "package_sha256": {
+        "environment/Dockerfile": "db345ad64eefe81b495cf75de1b65326c4c6b24359d90f0b13779b3cc7d252ff",
+        "environment/requirements.txt": "3d108d4db27376f412e5a2a8f150979663ff3850239d066432252798b567f517",
+        "instruction.md": "6b12793ae7dfb55498e7b57e3d23310f9f04e330e1c18614ef3beb56274a798b",
+        "solution/patch.diff": "fec69fb091fd4a6ec864d1f9107987a2cb547e1ec9b23365c228d60f60ba6b5e",
+        "solution/solve.sh": "c34030aa8529fc55dc24d5251695017ff4613dbe991b69a17cedbce8eb6394b9",
+        "task.toml": "3ce31d295a0180990e00fb38d32d63c16cdcc2a84cbfb617965f49bd4775a77e",
+        "tests/fail_to_pass.json": "327f02f3b2fa42988ba1596d3b5eccc9005257964aa3750cb04c46ba2620fed2",
+        "tests/feature_tests.json": "327f02f3b2fa42988ba1596d3b5eccc9005257964aa3750cb04c46ba2620fed2",
+        "tests/grade.py": "e98847ef9f3ac2586999dc5c479705c4c745c3c188e75ed8c8ccb42c454a7db9",
+        "tests/parser.py": "0e55c1e59bfcd3100f91b06483131145d7b88051cb975f3cdbcf56c1eb71b76d",
+        "tests/pass_to_pass.json": "7d9567b4989a21fbf4248e2b0aec3b94f8a4559c846a6c491ce3d8838aac8dba",
+        "tests/report.py": "a62fd70459a93c1bc84fe04bb2eb26314d56ba38ac70958d468d56f1e9434a80",
+        "tests/run_script.sh": "f5d1036b299045a270f2da1da9b9da82fdbdfde3b4218ce07e88a7032e6ae065",
+        "tests/test.sh": "033900fa90b8e96a8cb2dea43a8a46bde574899ece416cfdf1cbc31bcf6c3d57",
+        "tests/test_patch.diff": "402d6233a1cde0f29858b48a77d7104376a7457062299166264c3ffe86c25a04"
+      }
+    },
+    "pallets__click-register-command-aliases-without-duplicate-help-afe76453": {
+      "nop": {
+        "trial_name": "pallets__click-register-command__P7LYwAE",
+        "reward": 0.0,
+        "f2p_passed": 0,
+        "f2p_total": 2,
+        "p2p_passed": 119,
+        "p2p_total": 119,
+        "resolved": false
+      },
+      "oracle": {
+        "trial_name": "pallets__click-register-command__3bAZdR2",
+        "reward": 1.0,
+        "f2p_passed": 2,
+        "f2p_total": 2,
+        "p2p_passed": 119,
+        "p2p_total": 119,
+        "resolved": true
+      },
+      "package_sha256": {
+        "environment/Dockerfile": "db345ad64eefe81b495cf75de1b65326c4c6b24359d90f0b13779b3cc7d252ff",
+        "environment/requirements.txt": "3d108d4db27376f412e5a2a8f150979663ff3850239d066432252798b567f517",
+        "instruction.md": "4ef5d453b6f4e940618458b9d1b9f149ae5eb83cda38011c8f738b6d12a01a75",
+        "solution/patch.diff": "05826837cae35c6f5863400c6b1cf15df510b6f1fa77ebeec4a103ceb6a10f2a",
+        "solution/solve.sh": "c34030aa8529fc55dc24d5251695017ff4613dbe991b69a17cedbce8eb6394b9",
+        "task.toml": "03b5644ac382fcabb087947f74aef102457d51cad98c964ce1888f0da0e2a160",
+        "tests/fail_to_pass.json": "327f02f3b2fa42988ba1596d3b5eccc9005257964aa3750cb04c46ba2620fed2",
+        "tests/feature_tests.json": "327f02f3b2fa42988ba1596d3b5eccc9005257964aa3750cb04c46ba2620fed2",
+        "tests/grade.py": "e98847ef9f3ac2586999dc5c479705c4c745c3c188e75ed8c8ccb42c454a7db9",
+        "tests/parser.py": "0e55c1e59bfcd3100f91b06483131145d7b88051cb975f3cdbcf56c1eb71b76d",
+        "tests/pass_to_pass.json": "d5d0bea30c5e354aa71126ced67ce75e9a4f3ff9344bb098ab7a99b11f64b825",
+        "tests/report.py": "a62fd70459a93c1bc84fe04bb2eb26314d56ba38ac70958d468d56f1e9434a80",
+        "tests/run_script.sh": "f5d1036b299045a270f2da1da9b9da82fdbdfde3b4218ce07e88a7032e6ae065",
+        "tests/test.sh": "033900fa90b8e96a8cb2dea43a8a46bde574899ece416cfdf1cbc31bcf6c3d57",
+        "tests/test_patch.diff": "afe76453449a91a45c0191fe4d06ae95302a4115c4135816c7ec6d00d09a9248"
+      }
+    },
+    "pallets__click-temporarily-replace-a-context-object-eeab3722": {
+      "nop": {
+        "trial_name": "pallets__click-temporarily-repla__9NFmsZg",
+        "reward": 0.0,
+        "f2p_passed": 0,
+        "f2p_total": 2,
+        "p2p_passed": 30,
+        "p2p_total": 30,
+        "resolved": false
+      },
+      "oracle": {
+        "trial_name": "pallets__click-temporarily-repla__RUkNgFt",
+        "reward": 1.0,
+        "f2p_passed": 2,
+        "f2p_total": 2,
+        "p2p_passed": 30,
+        "p2p_total": 30,
+        "resolved": true
+      },
+      "package_sha256": {
+        "environment/Dockerfile": "db345ad64eefe81b495cf75de1b65326c4c6b24359d90f0b13779b3cc7d252ff",
+        "environment/requirements.txt": "3d108d4db27376f412e5a2a8f150979663ff3850239d066432252798b567f517",
+        "instruction.md": "5877caedb750f6cd43f9d35b1917b85ff76bb75386d2023b941bcc07cdb6facc",
+        "solution/patch.diff": "5be479ce0539f8b445dbc06e52a23437fbd4b7066a5de4cbab9517785574b0b8",
+        "solution/solve.sh": "c34030aa8529fc55dc24d5251695017ff4613dbe991b69a17cedbce8eb6394b9",
+        "task.toml": "8f77ecc6e98ce4cf63162b052b58c95ac15e9f17b77d393ff9b983fb2df854ef",
+        "tests/fail_to_pass.json": "327f02f3b2fa42988ba1596d3b5eccc9005257964aa3750cb04c46ba2620fed2",
+        "tests/feature_tests.json": "327f02f3b2fa42988ba1596d3b5eccc9005257964aa3750cb04c46ba2620fed2",
+        "tests/grade.py": "e98847ef9f3ac2586999dc5c479705c4c745c3c188e75ed8c8ccb42c454a7db9",
+        "tests/parser.py": "0e55c1e59bfcd3100f91b06483131145d7b88051cb975f3cdbcf56c1eb71b76d",
+        "tests/pass_to_pass.json": "08b2ae6c79025d359836bb3d896fa8da720598e01231db7d65d2da34a89bf99e",
+        "tests/report.py": "a62fd70459a93c1bc84fe04bb2eb26314d56ba38ac70958d468d56f1e9434a80",
+        "tests/run_script.sh": "f5d1036b299045a270f2da1da9b9da82fdbdfde3b4218ce07e88a7032e6ae065",
+        "tests/test.sh": "033900fa90b8e96a8cb2dea43a8a46bde574899ece416cfdf1cbc31bcf6c3d57",
+        "tests/test_patch.diff": "eeab37222ad227bb29d301b62f4a3e5d27fc704f8ecad2c29f22aee9fe805d8a"
+      }
+    },
+    "pallets__click-trim-whitespace-in-choices-edd6f670": {
+      "nop": {
+        "trial_name": "pallets__click-trim-whitespace-i__Pn6BSot",
+        "reward": 0.0,
+        "f2p_passed": 0,
+        "f2p_total": 2,
+        "p2p_passed": 110,
+        "p2p_total": 110,
+        "resolved": false
+      },
+      "oracle": {
+        "trial_name": "pallets__click-trim-whitespace-i__DUPehCk",
+        "reward": 1.0,
+        "f2p_passed": 2,
+        "f2p_total": 2,
+        "p2p_passed": 110,
+        "p2p_total": 110,
+        "resolved": true
+      },
+      "package_sha256": {
+        "environment/Dockerfile": "db345ad64eefe81b495cf75de1b65326c4c6b24359d90f0b13779b3cc7d252ff",
+        "environment/requirements.txt": "3d108d4db27376f412e5a2a8f150979663ff3850239d066432252798b567f517",
+        "instruction.md": "1f8d24d404555500994b40ed4b7aa7d7f5db221ccc80fa1b729dc76274bfd7f0",
+        "solution/patch.diff": "327cd8fb07a62c11b9caeb31986114b67b7f9ced149a9306d59a431deb00470f",
+        "solution/solve.sh": "c34030aa8529fc55dc24d5251695017ff4613dbe991b69a17cedbce8eb6394b9",
+        "task.toml": "ec627bcf5ea4b425f4c1b499ab9d8e0d748f9a4c6bfcaf6bd79fd96b55e67eac",
+        "tests/fail_to_pass.json": "327f02f3b2fa42988ba1596d3b5eccc9005257964aa3750cb04c46ba2620fed2",
+        "tests/feature_tests.json": "327f02f3b2fa42988ba1596d3b5eccc9005257964aa3750cb04c46ba2620fed2",
+        "tests/grade.py": "e98847ef9f3ac2586999dc5c479705c4c745c3c188e75ed8c8ccb42c454a7db9",
+        "tests/parser.py": "0e55c1e59bfcd3100f91b06483131145d7b88051cb975f3cdbcf56c1eb71b76d",
+        "tests/pass_to_pass.json": "8ed37cd7feaab6b8d8ddfff736f9d77a6a812392bb20d7f66293ee8762f73159",
+        "tests/report.py": "a62fd70459a93c1bc84fe04bb2eb26314d56ba38ac70958d468d56f1e9434a80",
+        "tests/run_script.sh": "f5d1036b299045a270f2da1da9b9da82fdbdfde3b4218ce07e88a7032e6ae065",
+        "tests/test.sh": "033900fa90b8e96a8cb2dea43a8a46bde574899ece416cfdf1cbc31bcf6c3d57",
+        "tests/test_patch.diff": "edd6f67096e7408249e4c074ba95bb690336b97c1d41ddca49fc690f162c1377"
+      }
+    }
+  }
+}
