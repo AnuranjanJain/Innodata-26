@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="147" height="38" viewBox="0 0 147 38">
+  <title>Judge bundle</title>
+  <rect x=".75" y=".75" width="145.5" height="36.5" rx="8" fill="#18211c" stroke="#718a7a" stroke-width="1.5"/>
+  <g transform="translate(10 7)" fill="none" stroke="#f2f7ef" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></g>
+  <text x="40" y="24" fill="#f2f7ef" font-family="system-ui,sans-serif" font-size="14" font-weight="650">Judge bundle</text>
+</svg>

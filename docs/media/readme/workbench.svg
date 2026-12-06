@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="161" height="38" viewBox="0 0 161 38">
+  <title>Open workbench</title>
+  <rect x=".75" y=".75" width="159.5" height="36.5" rx="8" fill="#ffb673" stroke="#cb7837" stroke-width="1.5"/>
+  <g transform="translate(10 7)" fill="none" stroke="#221a11" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18m-13 0v11"/></g>
+  <text x="40" y="24" fill="#221a11" font-family="system-ui,sans-serif" font-size="14" font-weight="650">Open workbench</text>
+</svg>

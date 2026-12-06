@@ -1,5 +1,8 @@
 <h1 align="center">
-  <img src="docs/media/readme-banner.svg" alt="Task Foundry" width="1080">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/readme-banner.svg">
+    <img src="docs/media/readme/title.gif" alt="Task Foundry · Innodata Coding Task Factory" width="1080">
+  </picture>
 </h1>
 
 <p align="center">
@@ -7,25 +10,38 @@
 </p>
 
 <p align="center">
-  <a href="https://task-foundry-innodata.vercel.app"><strong>Open workbench</strong></a>
-  · <a href="https://task-foundry-innodata.vercel.app/demo/task-foundry.mp4">Watch the demo</a>
-  · <a href="https://task-foundry-innodata.vercel.app/review-data/task-foundry-submission.tar.gz">Download judge bundle</a>
-  · <a href="https://task-foundry-innodata.vercel.app/demo/task-foundry-submission.pdf">Solution deck</a>
+  <a href="https://task-foundry-innodata.vercel.app"><img src="docs/media/readme/workbench.svg" alt="Open workbench"></a>
+  <a href="#demo"><img src="docs/media/readme/demo.svg" alt="Watch demo"></a>
+  <a href="https://task-foundry-innodata.vercel.app/review-data/task-foundry-submission.tar.gz"><img src="docs/media/readme/bundle.svg" alt="Download judge bundle"></a>
+  <a href="https://task-foundry-innodata.vercel.app/demo/task-foundry-submission.pdf"><img src="docs/media/readme/deck.svg" alt="Download solution deck"></a>
 </p>
+
+## Demo
+
+In 67 seconds, trace a failing test to its requirement, compare the three implementations, and generate, replay, and export a new Harbor task. [Watch the 4K original](https://task-foundry-innodata.vercel.app/demo/task-foundry.mp4)
+
+https://github.com/user-attachments/assets/3d845573-d548-4fb0-a2aa-8f700a93f831
 
 ## Track 1 validation
 
-For Innodata’s Coding Task Factory track, Task Foundry uses **Pallets Click**, one of the three designated repositories. All five packages start from **Click 8.5.1** at the verified commit `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`, recorded in each `task.toml`. [Pinned commit][baseline] · [Participant guide][guide]
+Task Foundry uses **Pallets Click**, one of the three repositories designated for Innodata’s Coding Task Factory track. Each package records the verified **Click 8.5.1** commit, `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`, in its `task.toml`.
 
-| Generated task | What it adds | Harbor `nop` | Harbor `oracle` | Local mistake | Regressions |
-| --- | --- | ---: | ---: | ---: | ---: |
-| [Choice whitespace][choice] | Opt-in trimming around CLI choices | 0.0 | 1.0 | 0.5 | 110 |
-| [Scoped context][context] | Temporary context objects with nested state restoration | 0.0 | 1.0 | 0.5 | 30 |
-| [Mixed output lines][streams] | Ordered lines from captured terminal output | 0.0 | 1.0 | 0.5 | 44 |
-| [Command aliases][aliases] | Alternate command names with one canonical help entry | 0.0 | 1.0 | 0.5 | 119 |
-| [Parameter provenance][source] | Query resolved values by parameter source | 0.0 | 1.0 | 0.5 | 76 |
+<p>
+  <a href="https://github.com/pallets/click/commit/cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"><img src="docs/media/readme/commit.svg" alt="View pinned Click commit"></a>
+  <a href="https://docs.google.com/document/d/1dk_C057AJFQsL5UzmNZ1YoQB7AWSml7go0NUrX-UrCM/edit"><img src="docs/media/readme/guide.svg" alt="Read the participant guide"></a>
+</p>
 
-**Harbor 0.25.0 and Docker 28.5.1 completed 10 trials with zero errors.** The untouched baseline failed all feature checks, and the reference passed them all. Both Harbor jobs passed all **379** upstream regression checks in the matrix. The local mistake column shows the reward from the exported verifier when the deliberate patch passed one of two feature checks. [Harbor results](evidence/harbor-results.json) · [Local validation evidence](evidence/README.md)
+**5 tasks · 10 Harbor trials · 0 errors · 379 upstream checks passed in each Harbor job.**
+
+| Click task | Feature under test | Harbor reward<br>`nop` → `oracle` | Local mistake | Regressions |
+| :--- | :--- | :---: | :---: | ---: |
+| [Choice whitespace][choice] | Opt-in trimming around CLI choices | `0.0` → **1.0** | `0.5` | 110 |
+| [Scoped context][context] | Restore a temporary context object on exit | `0.0` → **1.0** | `0.5` | 30 |
+| [Mixed output lines][streams] | Read ordered lines from captured terminal output | `0.0` → **1.0** | `0.5` | 44 |
+| [Command aliases][aliases] | Use alternate command names with one help entry | `0.0` → **1.0** | `0.5` | 119 |
+| [Parameter provenance][source] | Find resolved values by parameter source | `0.0` → **1.0** | `0.5` | 76 |
+
+Harbor 0.25.0 ran the baseline (`nop`) and reference (`oracle`) jobs in Docker 28.5.1. In each local mistake trial, the deliberate patch passed one of two feature checks. [Harbor results](evidence/harbor-results.json) · [Local validation evidence](evidence/README.md)
 
 ## See how a task is graded
 
@@ -33,15 +49,22 @@ Open a saved run to compare the three variants, follow a failed assertion to its
 
 [![Review workspace showing a deliberate failure and its linked requirement](docs/media/task-review-workspace.png)][failed-run]
 
+| Workbench | Terminal |
+| --- | --- |
+| [![Task Foundry home with the saved-run summary](docs/media/workbench-home.png)](https://task-foundry-innodata.vercel.app) | [![Pytest logs with passing and failing assertions](docs/media/terminal-output.png)](docs/media/terminal-output.png) |
+
 <details>
-<summary><strong>Trace a failed test to its requirement</strong> · 10 seconds</summary>
+<summary><strong>More screenshots and short walkthroughs</strong></summary>
+
+| Saved runs | Mobile review |
+| --- | --- |
+| [![Saved run history and outcomes](docs/media/run-history.png)](docs/media/run-history.png) | [<img src="docs/media/mobile-review.png" alt="Task review on a phone" width="190">](docs/media/mobile-review.png) |
+
+**Trace a failed test to its requirement**
 
 ![A Click review run highlights a failed requirement, compares the three variants, and opens the test matrix](docs/media/readme-review.gif)
 
-</details>
-
-<details>
-<summary><strong>Generate and replay a task</strong> · 13 seconds</summary>
+**Generate and replay a task**
 
 ![The local workbench generates a stderr line view, validates it, and replays the saved run](docs/media/readme-generate.gif)
 
@@ -61,12 +84,21 @@ The generator turns a structured feature request into requirements, feature test
 
 ## Run it locally
 
-With Node.js 22.18 or newer, run `npm ci` and `npm run dev`, then open [the local workbench](http://127.0.0.1:5173). Saved runs are available immediately.
+**Open the workbench** with Git and Node.js 22.18 or newer. The saved sample runs come with the repository.
+
+```sh
+git clone https://github.com/AnuranjanJain/Innodata-26.git task-foundry
+cd task-foundry
+npm ci
+npm run dev
+```
+
+Open [localhost:5173](http://127.0.0.1:5173) and select **Trim whitespace in choices** to inspect the sample. Leave the server running and use a second terminal for the commands below.
 
 <details>
 <summary><strong>Set up the Click runner and generate a task</strong></summary>
 
-With Git and Python 3.12 installed, run these commands from the repository root.
+Install Python 3.12. From the project root, clone Click, verify the commit, and install its dependencies.
 
 ```sh
 mkdir -p .foundry
@@ -77,7 +109,7 @@ python3.12 -m venv .venv
 npm run foundry -- generate view "Expose captured stderr as lines, preserving empty lines."
 ```
 
-Run `npm run verify:submission` to check all 15 local variants. Run `npm run foundry -- bundle` to create the judge archive.
+The CLI prints the new run ID. Open that run under **Run history** to compare the variants and export its Harbor package. Use `npm run verify:submission` to check all 15 bundled variants, or `npm run foundry -- bundle` to rebuild the judge archive.
 
 </details>
 
@@ -95,8 +127,6 @@ harbor run -p generated_tasks -a oracle -k 1 -o .foundry/harbor -y
 
 **Pipeline** TypeScript, Node.js, Git · **Validation** Python, pytest, Docker, Harbor · **Workbench** React, Vite, Tailwind CSS, daisyUI
 
-[baseline]: https://github.com/pallets/click/commit/cf19179e8e2fd54c601378cec9e0d21bb12b6fb1
-[guide]: https://docs.google.com/document/d/1dk_C057AJFQsL5UzmNZ1YoQB7AWSml7go0NUrX-UrCM/edit
 [failed-run]: https://task-foundry-innodata.vercel.app/?run=sample-01-rule&variant=mistake
 [choice]: generated_tasks/pallets__click-trim-whitespace-in-choices-edd6f670/
 [context]: generated_tasks/pallets__click-temporarily-replace-a-context-object-eeab3722/

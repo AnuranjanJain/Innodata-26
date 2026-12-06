@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="152" height="38" viewBox="0 0 152 38">
+  <title>Pinned commit</title>
+  <rect x=".75" y=".75" width="150.5" height="36.5" rx="8" fill="#18211c" stroke="#718a7a" stroke-width="1.5"/>
+  <g transform="translate(10 7)" fill="none" stroke="#f2f7ef" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M2 12h6m8 0h6"/></g>
+  <text x="40" y="24" fill="#f2f7ef" font-family="system-ui,sans-serif" font-size="14" font-weight="650">Pinned commit</text>
+</svg>
