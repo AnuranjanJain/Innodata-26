@@ -3,6 +3,8 @@
   "tasks": [
     {
       "instance_id": "pallets__click-trim-whitespace-in-choices-edd6f670",
+      "run_id": "sample-01-rule",
+      "generation_mode": "sample",
       "model": "Task Foundry templates v1",
       "wall_seconds": 1.88,
       "model_calls": 0,
@@ -13,6 +15,8 @@
     },
     {
       "instance_id": "pallets__click-temporarily-replace-a-context-object-eeab3722",
+      "run_id": "sample-02-transition",
+      "generation_mode": "sample",
       "model": "Task Foundry templates v1",
       "wall_seconds": 1.544,
       "model_calls": 0,
@@ -23,8 +27,34 @@
     },
     {
       "instance_id": "pallets__click-expose-mixed-terminal-output-as-lines-e8158e85",
+      "run_id": "sample-03-view",
+      "generation_mode": "sample",
       "model": "Task Foundry templates v1",
       "wall_seconds": 1.64,
+      "model_calls": 0,
+      "attempts": 1,
+      "n_input_tokens": 0,
+      "n_output_tokens": 0,
+      "n_cache_tokens": 0
+    },
+    {
+      "instance_id": "pallets__click-register-command-aliases-without-duplicate-help-afe76453",
+      "run_id": "sample-04-aliases",
+      "generation_mode": "sample",
+      "model": "Task Foundry templates v1",
+      "wall_seconds": 1.699,
+      "model_calls": 0,
+      "attempts": 1,
+      "n_input_tokens": 0,
+      "n_output_tokens": 0,
+      "n_cache_tokens": 0
+    },
+    {
+      "instance_id": "pallets__click-inspect-resolved-parameters-by-source-402d6233",
+      "run_id": "sample-05-provenance",
+      "generation_mode": "sample",
+      "model": "Task Foundry templates v1",
+      "wall_seconds": 1.474,
       "model_calls": 0,
       "attempts": 1,
       "n_input_tokens": 0,

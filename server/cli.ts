@@ -55,7 +55,12 @@ async function main() {
   } else if (action === "export") {
     console.log(await exportPackage(await sourceRun(id), resolve(args[0] ?? "generated_tasks")));
   } else if (action === "samples") {
+    const requested = [id, ...args].filter((value): value is string => Boolean(value));
+    for (const pattern of requested) {
+      if (!Object.hasOwn(sampleInputs, pattern)) throw new Error(`Unknown sample pattern: ${pattern}.`);
+    }
     for (const [index, [pattern, intent]] of Object.entries(sampleInputs).entries()) {
+      if (requested.length && !requested.includes(pattern)) continue;
       const run = newRun(parseInput({ pattern, intent }), "sample", `sample-0${index + 1}-${pattern}`);
       await runTask(run, undefined, join(root, "samples"));
       if (run.stage !== "validated") break;
@@ -68,7 +73,7 @@ async function main() {
       console.log(await bundleSubmission(runs, id ?? ".foundry/task-foundry-submission.tar.gz"));
     }
   } else {
-    throw new Error("Commands: list, generate <rule|transition|view> <intent>, replay <run ID|manifest.json>, export <run ID> [directory], samples, submission [directory] [run IDs or manifest paths], bundle [file.tar.gz] [run IDs or manifest paths]. Add --logs to show full validation logs.");
+    throw new Error("Commands: list, generate <pattern> <intent>, replay <run ID|manifest.json>, export <run ID> [directory], samples [patterns...], submission [directory] [run IDs or manifest paths], bundle [file.tar.gz] [run IDs or manifest paths]. Add --logs to show full validation logs.");
   }
 }
 

@@ -116,7 +116,7 @@ function clientFile(request: IncomingMessage, response: ServerResponse) {
   if (!file.startsWith(dist + sep)) return send(response, 404, { error: "File not found." });
   const contentTypes: Record<string, string> = {
     ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css",
-    ".png": "image/png", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".woff": "font/woff",
+    ".png": "image/png", ".svg": "image/svg+xml", ".mp4": "video/mp4", ".woff2": "font/woff2", ".woff": "font/woff",
   };
   void stat(file).then((entry) => {
     if (!entry.isFile()) return send(response, 404, { error: "File not found." });

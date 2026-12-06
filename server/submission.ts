@@ -43,7 +43,8 @@ export async function writeSubmission(runs: Run[], destination: string) {
 
 const sourceEntries = [
   "index.html", "package.json", "package-lock.json", "tsconfig.json", "vite.config.ts", "vercel.json",
-  "src", "server", "shared", "public", "harness", "samples", "evidence/live-stderr-run.json",
+  "src", "server", "shared", "public", "harness", "samples",
+  "evidence/live-stderr-run.json", "evidence/local-verifier.txt", "docs/technical-report.md",
 ];
 
 function report(runs: Run[]) {
@@ -100,8 +101,8 @@ export async function bundleSubmission(runs: Run[], filename: string) {
       "mkdir -p .foundry",
       `git clone --depth 1 --branch 8.5.1 ${adapter.remote} .foundry/click`,
       "python3.12 -m venv .venv",
-      ".venv/bin/python -m pip install -r harness/requirements.txt",
-      "npm run verify:submission",
+      ".venv/bin/python -m pip install -r harness/requirements.txt -e .foundry/click",
+      "npm run verify:submission -- --baseline",
       ...runs.map((run) => `npm run foundry -- replay manifests/${run.id}.json`),
       "```",
       "",
@@ -109,7 +110,7 @@ export async function bundleSubmission(runs: Run[], filename: string) {
       "",
       "The three variants exercise missing behavior, a working reference, and a deliberate mistake. The recorded test outcomes are in validation.md and the complete logs are in manifests/.",
       "",
-      "The export follows a public Harbor kit mirror. Confirm the format and requirements against the registered organizers’ kit before uploading. The checked-in samples use guided templates.",
+      "The format follows the official Track 1 Harbor 0.25.x guide. The checked-in samples use guided templates. See docs/technical-report.md for provenance, the verification scope, and the walkthrough.",
       "",
       "[Project source, setup details, and demos](https://github.com/AnuranjanJain/Innodata-26)",
       "",

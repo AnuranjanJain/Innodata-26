@@ -2,17 +2,21 @@
 
 All local runs used Click commit `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`, Python 3.12, and pinned pytest 8.4.2.
 
+The complete upstream suite finished with **2,434 passed, 24 skipped, and one expected failure**. Click's upstream pytest configuration deselected 31,000 stress cases. This was separate from the curated regression suites used for the five packages. [Fresh checkout verification output](local-verifier.txt)
+
 ## Exported verifier
 
-The exported verifier was run directly against clean local checkouts for all nine task variants. The same grading files are included in the Harbor directories. Docker and Harbor execution need a separate environment.
+The exported verifier was run directly against clean local checkouts for all fifteen task variants. The same grading files are included in the Harbor directories. Docker and Harbor execution need a separate environment.
 
 | Task | Starting reward | Reference reward | Mistake reward | Pass-to-pass |
 | --- | ---: | ---: | ---: | ---: |
 | Choice whitespace | 0.0 | 1.0 | 0.5 | 110/110 on each variant |
 | Scoped context object | 0.0 | 1.0 | 0.5 | 30/30 on each variant |
 | Mixed output lines | 0.0 | 1.0 | 0.5 | 44/44 on each variant |
+| Command aliases | 0.0 | 1.0 | 0.5 | 119/119 on each variant |
+| Parameter provenance | 0.0 | 1.0 | 0.5 | 76/76 on each variant |
 
-The CLI replayed the saved Choice whitespace package. The workspace generated a stderr line view from a fresh intent, validated it, and replayed that saved result. The [demo recording](demo.mp4) shows the comparison and live run. The [recorded run](live-stderr-run.json) can also be replayed with `npm run foundry -- replay evidence/live-stderr-run.json`.
+The CLI replayed the saved Choice whitespace package. The workspace generated a stderr line view from a fresh intent, validated it, and replayed that saved result. The [submission walkthrough](https://task-foundry-innodata.vercel.app/demo/task-foundry.mp4) shows the comparison and live run. The [recorded run](live-stderr-run.json) can also be replayed with `npm run foundry -- replay evidence/live-stderr-run.json`.
 
 Three fault injections were checked in the CLI and browser. Each was reported as an infrastructure failure. The broken reference patch identified the reference stage and showed the Git apply rejection. The missing test dependency identified the starting repo stage and preserved the pytest collection error. The timeout identified the starting repo stage and reported the configured timeout.
 

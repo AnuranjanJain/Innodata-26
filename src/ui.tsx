@@ -1,10 +1,10 @@
 import { useEffect, useRef } from "react";
 import type { ReactNode } from "react";
-import { AlertTriangle, Check, Circle, CircleX, GitFork, Layers2, LoaderCircle, SlidersHorizontal, X } from "lucide-react";
+import { AlertTriangle, Check, Circle, CircleX, GitBranch, GitFork, Layers2, ListFilter, LoaderCircle, SlidersHorizontal, X } from "lucide-react";
 import { stageLabels } from "../shared/contracts.ts";
 import type { Run } from "../shared/contracts.ts";
 
-export const patternIcons = { rule: SlidersHorizontal, transition: GitFork, view: Layers2 };
+export const patternIcons = { rule: SlidersHorizontal, transition: GitFork, view: Layers2, aliases: GitBranch, provenance: ListFilter };
 export const modeLabels: Record<Run["mode"], string> = {
   sample: "Sample task", guided: "Guided generation", model: "Model generation", replay: "Replay",
 };

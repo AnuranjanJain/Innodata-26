@@ -1,0 +1,42 @@
+diff --git a/tests/test_task_foundry.py b/tests/test_task_foundry.py
+new file mode 100644
+index 0000000..e6dcccb
+--- /dev/null
++++ b/tests/test_task_foundry.py
+@@ -0,0 +1,36 @@
++import click
++from click.core import ParameterSource
++from click.testing import CliRunner
++
++
++@click.command()
++@click.option("--count", type=int, default=7)
++@click.option("--verbose/--no-verbose", default=True)
++@click.option("--label", default=None)
++@click.pass_context
++def inspect_sources(ctx, count, verbose, label):
++    select = getattr(ctx, "get_params_by_source", None)
++    if select is None:
++        return "get_params_by_source is unavailable"
++
++    cli = select(ParameterSource.COMMANDLINE)
++    defaults = select(ParameterSource.DEFAULT)
++    cli["probe"] = "snapshot"
++    return [select(ParameterSource.COMMANDLINE), defaults, select(ParameterSource.PROMPT), "probe" in ctx.params]
++
++
++def test_primary_behavior():
++    result = CliRunner().invoke(inspect_sources, ["--count", "5", "--label", "ok"], standalone_mode=False)
++    check(result.return_value, [{"count": 5, "label": "ok"}, {"verbose": True}, {}, False])
++
++
++def test_edge_case():
++    result = CliRunner().invoke(inspect_sources, ["--count", "0", "--no-verbose"], standalone_mode=False)
++    check(result.return_value, [{"count": 0, "verbose": False}, {"label": None}, {}, False])
++
++import json
++
++def check(actual, expected):
++    if actual != expected:
++        detail = json.dumps({"expected": expected, "actual": actual}, default=repr)
++        raise AssertionError("FOUNDRY " + detail)

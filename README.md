@@ -4,9 +4,9 @@
 
 Built for Innodata Track 1 · Coding Task Factory
 
-[Live workspace](https://task-foundry-innodata.vercel.app) · [Download judge bundle](https://task-foundry-innodata.vercel.app/review-data/task-foundry-submission.tar.gz) · [Validation results](#sample-tasks-and-results) · [Run locally](#run-locally)
+[Live workspace](https://task-foundry-innodata.vercel.app) · [Download judge bundle](https://task-foundry-innodata.vercel.app/review-data/task-foundry-submission.tar.gz) · [Demo video](https://task-foundry-innodata.vercel.app/demo/task-foundry.mp4) · [Validation results](#sample-tasks-and-results) · [Run locally](#run-locally)
 
-Task Foundry turns a feature intent into a spec, tests, and a reference patch. Each package also includes a deliberately flawed variant that tests whether a specific assertion detects the intended mistake. The judge bundle contains **3 distinct tasks**, **9 checked variants**, and the reproducible evidence from **184 regression checks** across the three suites.
+Task Foundry turns a feature intent into a spec, tests, and a reference patch. Each package also includes a deliberately flawed variant that tests whether a specific assertion detects the intended mistake. The judge bundle contains **5 distinct tasks**, **15 checked variants**, and reproducible evidence from **379 regression checks** across the five tasks.
 
 ---
 
@@ -25,7 +25,7 @@ npm run verify:submission
 npm run foundry -- bundle .foundry/task-foundry-submission.tar.gz
 ```
 
-The verification command replays each bundled sample and independently runs its exported Python verifier on fresh checkouts. The expected rewards are `0.0` for the starting repo, `1.0` for the reference, and `0.5` for the deliberate mistake in these three samples.
+The verification command replays each bundled sample and independently runs its exported Python verifier on fresh checkouts. The expected rewards are `0.0` for the starting repo, `1.0` for the reference, and `0.5` for the deliberate mistake in these five samples.
 
 ### Workbench performance
 
@@ -98,16 +98,16 @@ Open [Task Foundry on localhost](http://127.0.0.1:5173). Use **Run history** or 
 
 ### Generate, replay, and export locally
 
-Install Git, Python 3.12, and `tar`. Set up the pinned [Click 8.5.1 checkout](https://github.com/pallets/click/commit/cf19179e8e2fd54c601378cec9e0d21bb12b6fb1) and its test dependencies.
+Install Git, Python 3.12, and `tar`. The full upstream baseline also uses the `less` pager. Set up the pinned [Click 8.5.1 checkout](https://github.com/pallets/click/commit/cf19179e8e2fd54c601378cec9e0d21bb12b6fb1) and its test dependencies.
 
 ```sh
 mkdir -p .foundry
 git clone --depth 1 --branch 8.5.1 https://github.com/pallets/click.git .foundry/click
 python3.12 -m venv .venv
-.venv/bin/python -m pip install -r harness/requirements.txt
+.venv/bin/python -m pip install -r harness/requirements.txt -e .foundry/click
 ```
 
-In the workspace, select **Generate task → Add a derived view** and enter “Expose captured stderr as lines, preserving empty lines.” The three guided patterns work without model credentials. A validated run can be replayed or exported as a compressed task directory.
+In the workspace, select **Generate task → Add a derived view** and enter “Expose captured stderr as lines, preserving empty lines.” All five guided patterns work without model credentials. A validated run can be replayed or exported as a compressed task directory.
 
 ### Enable model generation
 
@@ -156,15 +156,17 @@ Patch errors, setup failures, and timeouts are recorded as infrastructure failur
 
 ## Sample tasks and results
 
-Each of the three bundled tasks passed local validation across all variants. The local runs preserved **184 upstream regression checks** across the three samples. The definitions were reviewed against the recorded expected and actual values. The exported packages came directly from the guided pipeline.
+Each of the five bundled tasks passed local validation across all variants. The local runs preserved **379 upstream regression checks** across the five samples. The definitions were reviewed against the recorded expected and actual values. The exported packages came directly from the guided pipeline.
 
 | Sample | Behavior under test | Deliberate mistake | Regression checks per variant |
 | --- | --- | --- | ---: |
 | [Choice whitespace](samples/sample-01-rule.json) | Opt-in token normalization that preserves the original choice | Trims spaces and leaves surrounding tabs | 110 |
 | [Scoped context object](samples/sample-02-transition.json) | Restore nested state after a scope exits | Restores state only on normal exit | 30 |
 | [Mixed output lines](samples/sample-03-view.json) | Derive ordered lines from stdout and stderr | Drops interior blank lines | 44 |
+| [Command aliases](samples/sample-04-aliases.json) | Route alternate command names while preserving canonical help entries | Registers aliases as duplicate displayed commands | 119 |
+| [Parameter provenance](samples/sample-05-provenance.json) | Inspect resolved parameters by source | Drops False, zero, and None | 76 |
 
-[Generated task packages](generated_tasks/) · [Verifier results and browser checks](evidence/README.md) · [Run timings and model usage](pipeline_run.json)
+[Generated task packages](generated_tasks/) · [Verifier results and browser checks](evidence/README.md) · [Run timings and model usage](pipeline_run.json) · [Technical report](docs/technical-report.md)
 
 ---
 
@@ -185,4 +187,11 @@ The local API uses `POST /api/runs` for generation and replay, `GET /api/runs` f
 
 ## Submission status
 
-The bundled tasks use guided templates. On **December 6, 2026**, all three passed fresh-checkout validation with the exported Python verifier. The model integration has been exercised with stubbed responses. The registered Track 1 kit, an approved-provider run, and Docker/Harbor self-checks remain unverified. The exporter follows the public Harbor kit mirror. [Official event FAQ](https://hack2skill.com/event/innodata/?sectionid=6aee18049be15aea6703ac81) · [Mirrored Harbor interface](https://raw.githubusercontent.com/bananadonn/InnnodataHack2026/main/kit/docs/harbor_task_interface.md)
+The official Track 1 guide specifies five substantive tasks and Harbor 0.25.x. The five bundled tasks use guided templates and passed the local reference, baseline, and mutation checks. The optional model integration has been exercised with stubbed responses. See the validation evidence for the measured checks and environment. [Official participant guide](https://docs.google.com/document/d/1dk_C057AJFQsL5UzmNZ1YoQB7AWSml7go0NUrX-UrCM/edit) · [Validation evidence](evidence/README.md)
+
+To rerun the Harbor baselines, start Docker, install `harbor==0.25.*`, and run these jobs from the repository root.
+
+```sh
+harbor run -p generated_tasks -a nop -k 1 -o .foundry/harbor -y
+harbor run -p generated_tasks -a oracle -k 1 -o .foundry/harbor -y
+```

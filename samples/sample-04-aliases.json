@@ -1,0 +1,1956 @@
+{
+  "version": 1,
+  "id": "sample-04-aliases",
+  "input": {
+    "pattern": "aliases",
+    "intent": "Register exact command aliases without listing duplicate commands in help."
+  },
+  "repository": "pallets/click",
+  "commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "model": "Task Foundry templates v1",
+  "mode": "sample",
+  "stage": "validated",
+  "attempts": [
+    {
+      "number": 1,
+      "results": {
+        "base": {
+          "variant": "base",
+          "tests": [
+            {
+              "id": "tests/test_commands.py::test_other_command_invoke",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_other_command_forward",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_forwarded_params_consistency",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_auto_shorthelp",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_command_no_args_is_help",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_default_maps",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_group_with_args[args0-2-Error: Missing command.]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_group_with_args[args1-0-Show this message and exit.]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_group_with_args[args2-0-obj=obj1\\nmove\\n]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_group_with_args[args3-2-Show this message and exit.]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_custom_parser",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_object_propagation",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params0-42]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params1-15]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params2-expected2]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params3-None]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params4-None]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params5-False]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params6-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params7-3.14]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params8-expected8]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params9-expected9]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params10-None]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params11-b]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params12-/tmp]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params13-False]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params14-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params15-0]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params16-secret]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_invoked_subcommand",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_subcommand_metavar_marks_optional[False-False-COMMAND [ARGS]...]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_subcommand_metavar_marks_optional[False-True-[COMMAND] [ARGS]...]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_subcommand_metavar_marks_optional[True-False-COMMAND1 [ARGS]... [COMMAND2 [ARGS]...]...]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_subcommand_metavar_marks_optional[True-True-[COMMAND1] [ARGS]... [COMMAND2 [ARGS]...]...]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_aliased_command_canonical_name",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_group_add_command_name",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order0-declaration_order0-expected_order0]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order1-declaration_order1-expected_order1]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order2-declaration_order2-expected_order2]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order3-declaration_order3-expected_order3]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order4-declaration_order4-expected_order4]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order5-declaration_order5-expected_order5]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order6-declaration_order6-expected_order6]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order7-declaration_order7-expected_order7]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order8-declaration_order8-expected_order8]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order9-declaration_order9-expected_order9]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order10-declaration_order10-expected_order10]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order11-declaration_order11-expected_order11]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order12-declaration_order12-expected_order12]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order13-declaration_order13-expected_order13]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order14-declaration_order14-expected_order14]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order15-declaration_order15-expected_order15]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order16-declaration_order16-expected_order16]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order17-declaration_order17-expected_order17]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order18-declaration_order18-expected_order18]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order19-declaration_order19-expected_order19]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order20-declaration_order20-expected_order20]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order21-declaration_order21-expected_order21]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order22-declaration_order22-expected_order22]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order23-declaration_order23-expected_order23]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order24-declaration_order24-expected_order24]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order25-declaration_order25-expected_order25]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order26-declaration_order26-expected_order26]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order27-declaration_order27-expected_order27]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order28-declaration_order28-expected_order28]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order29-declaration_order29-expected_order29]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order30-declaration_order30-expected_order30]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order31-declaration_order31-expected_order31]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order32-declaration_order32-expected_order32]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order33-declaration_order33-expected_order33]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_get_help_option_names[default]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_get_help_option_names[order-short-long]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_get_help_option_names[order-long-short]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_get_help_option_names[order-three]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_get_help_option_names[order-three-shuffled]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_get_help_option_names[dedupe-adjacent]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_get_help_option_names[dedupe-spread]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_get_help_option_names[conflict-long]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_get_help_option_names[conflict-short]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_get_help_option_names[conflict-flag-on]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_get_help_option_names[conflict-flag-off]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_get_help_option_names[all-removed]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_get_help_option_names[dedupe-and-conflict]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_help_param_priority",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_unprocessed_options",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_deprecated_in_help_messages[True-CLI HELP]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_deprecated_in_help_messages[True-None]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_deprecated_in_help_messages[USE OTHER COMMAND INSTEAD-CLI HELP]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_deprecated_in_help_messages[USE OTHER COMMAND INSTEAD-None]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_deprecated_empty_help_no_leading_space[-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_deprecated_empty_help_no_leading_space[-USE OTHER COMMAND INSTEAD]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_deprecated_empty_help_no_leading_space[None-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_deprecated_empty_help_no_leading_space[None-USE OTHER COMMAND INSTEAD]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_deprecated_help_text_is_not_translated",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_deprecated_in_invocation[True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_deprecated_in_invocation[USE OTHER COMMAND INSTEAD]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_command_parse_args_collects_option_prefixes",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_group_parse_args_collects_base_option_prefixes",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_group_invoke_collects_used_option_prefixes",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_abort_exceptions_with_disabled_standalone_mode[EOFError]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_abort_exceptions_with_disabled_standalone_mode[KeyboardInterrupt]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_unknown_command",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_suggest_possible_commands[pause-Did you mean 'push'?]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_suggest_possible_commands[decline-(Did you mean one of: 'declare', 'refine'?)]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_chain.py::test_basic_chaining",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_chain.py::test_chaining_help[args0-COMMAND1 [ARGS]... [COMMAND2 [ARGS]...]...]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_chain.py::test_chaining_help[args1-ROOT HELP]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_chain.py::test_chaining_help[args2-SDIST HELP]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_chain.py::test_chaining_help[args3-BDIST HELP]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_chain.py::test_chaining_help[args4-SDIST HELP]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_chain.py::test_chaining_with_options",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_chain.py::test_no_command_result_callback[False-1]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_chain.py::test_no_command_result_callback[True-[]]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_chain.py::test_chaining_with_arguments",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_chain.py::test_pipeline[args0-foo\\nbar-expect0]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_chain.py::test_pipeline[args1-foo \\n bar-expect1]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_chain.py::test_pipeline[args2-foo \\n bar-expect2]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_chain.py::test_args_and_chain",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_chain.py::test_group_arg_behavior",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_chain.py::test_group_chaining",
+              "status": "skip",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_task_foundry.py::test_primary_behavior",
+              "status": "fail",
+              "message": "AssertionError: FOUNDRY {\"expected\": [0, \"Hello, Ada!\\n\"], \"actual\": \"add_alias is unavailable\"}",
+              "expected": [
+                0,
+                "Hello, Ada!\n"
+              ],
+              "actual": "add_alias is unavailable",
+              "suite": "feature"
+            },
+            {
+              "id": "tests/test_task_foundry.py::test_edge_case",
+              "status": "fail",
+              "message": "AssertionError: FOUNDRY {\"expected\": [[\"greet\"], [\"hi\", \"greet\", \"later\", \"bad token\"]], \"actual\": \"add_alias is unavailable\"}",
+              "expected": [
+                [
+                  "greet"
+                ],
+                [
+                  "hi",
+                  "greet",
+                  "later",
+                  "bad token"
+                ]
+              ],
+              "actual": "add_alias is unavailable",
+              "suite": "feature"
+            }
+          ],
+          "logs": "[regression]\n........................................................................ [ 60%]\n...............................................x                         [100%]\n119 passed, 1 xfailed in 0.17s\n\n[feature]\nFF                                                                       [100%]\n=================================== FAILURES ===================================\n____________________________ test_primary_behavior _____________________________\ntests/test_task_foundry.py:26: in test_primary_behavior\n    check(actual, [0, \"Hello, Ada!\\n\"])\ntests/test_task_foundry.py:50: in check\n    raise AssertionError(\"FOUNDRY \" + detail)\nE   AssertionError: FOUNDRY {\"expected\": [0, \"Hello, Ada!\\n\"], \"actual\": \"add_alias is unavailable\"}\n________________________________ test_edge_case ________________________________\ntests/test_task_foundry.py:43: in test_edge_case\n    check(actual, [[\"greet\"], [\"hi\", \"greet\", \"later\", \"bad token\"]])\ntests/test_task_foundry.py:50: in check\n    raise AssertionError(\"FOUNDRY \" + detail)\nE   AssertionError: FOUNDRY {\"expected\": [[\"greet\"], [\"hi\", \"greet\", \"later\", \"bad token\"]], \"actual\": \"add_alias is unavailable\"}\n=========================== short test summary info ============================\nFAILED tests/test_task_foundry.py::test_primary_behavior - AssertionError: FO...\nFAILED tests/test_task_foundry.py::test_edge_case - AssertionError: FOUNDRY {...\n2 failed in 0.02s",
+          "durationMs": 547
+        },
+        "reference": {
+          "variant": "reference",
+          "tests": [
+            {
+              "id": "tests/test_commands.py::test_other_command_invoke",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_other_command_forward",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_forwarded_params_consistency",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_auto_shorthelp",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_command_no_args_is_help",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_default_maps",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_group_with_args[args0-2-Error: Missing command.]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_group_with_args[args1-0-Show this message and exit.]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_group_with_args[args2-0-obj=obj1\\nmove\\n]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_group_with_args[args3-2-Show this message and exit.]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_custom_parser",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_object_propagation",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params0-42]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params1-15]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params2-expected2]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params3-None]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params4-None]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params5-False]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params6-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params7-3.14]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params8-expected8]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params9-expected9]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params10-None]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params11-b]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params12-/tmp]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params13-False]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params14-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params15-0]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params16-secret]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_invoked_subcommand",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_subcommand_metavar_marks_optional[False-False-COMMAND [ARGS]...]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_subcommand_metavar_marks_optional[False-True-[COMMAND] [ARGS]...]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_subcommand_metavar_marks_optional[True-False-COMMAND1 [ARGS]... [COMMAND2 [ARGS]...]...]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_subcommand_metavar_marks_optional[True-True-[COMMAND1] [ARGS]... [COMMAND2 [ARGS]...]...]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_aliased_command_canonical_name",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_group_add_command_name",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order0-declaration_order0-expected_order0]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order1-declaration_order1-expected_order1]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order2-declaration_order2-expected_order2]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order3-declaration_order3-expected_order3]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order4-declaration_order4-expected_order4]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order5-declaration_order5-expected_order5]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order6-declaration_order6-expected_order6]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order7-declaration_order7-expected_order7]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order8-declaration_order8-expected_order8]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order9-declaration_order9-expected_order9]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order10-declaration_order10-expected_order10]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order11-declaration_order11-expected_order11]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order12-declaration_order12-expected_order12]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order13-declaration_order13-expected_order13]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order14-declaration_order14-expected_order14]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order15-declaration_order15-expected_order15]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order16-declaration_order16-expected_order16]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order17-declaration_order17-expected_order17]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order18-declaration_order18-expected_order18]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order19-declaration_order19-expected_order19]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order20-declaration_order20-expected_order20]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order21-declaration_order21-expected_order21]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order22-declaration_order22-expected_order22]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order23-declaration_order23-expected_order23]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order24-declaration_order24-expected_order24]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order25-declaration_order25-expected_order25]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order26-declaration_order26-expected_order26]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order27-declaration_order27-expected_order27]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order28-declaration_order28-expected_order28]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order29-declaration_order29-expected_order29]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order30-declaration_order30-expected_order30]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order31-declaration_order31-expected_order31]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order32-declaration_order32-expected_order32]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order33-declaration_order33-expected_order33]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_get_help_option_names[default]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_get_help_option_names[order-short-long]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_get_help_option_names[order-long-short]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_get_help_option_names[order-three]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_get_help_option_names[order-three-shuffled]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_get_help_option_names[dedupe-adjacent]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_get_help_option_names[dedupe-spread]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_get_help_option_names[conflict-long]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_get_help_option_names[conflict-short]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_get_help_option_names[conflict-flag-on]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_get_help_option_names[conflict-flag-off]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_get_help_option_names[all-removed]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_get_help_option_names[dedupe-and-conflict]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_help_param_priority",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_unprocessed_options",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_deprecated_in_help_messages[True-CLI HELP]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_deprecated_in_help_messages[True-None]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_deprecated_in_help_messages[USE OTHER COMMAND INSTEAD-CLI HELP]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_deprecated_in_help_messages[USE OTHER COMMAND INSTEAD-None]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_deprecated_empty_help_no_leading_space[-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_deprecated_empty_help_no_leading_space[-USE OTHER COMMAND INSTEAD]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_deprecated_empty_help_no_leading_space[None-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_deprecated_empty_help_no_leading_space[None-USE OTHER COMMAND INSTEAD]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_deprecated_help_text_is_not_translated",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_deprecated_in_invocation[True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_deprecated_in_invocation[USE OTHER COMMAND INSTEAD]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_command_parse_args_collects_option_prefixes",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_group_parse_args_collects_base_option_prefixes",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_group_invoke_collects_used_option_prefixes",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_abort_exceptions_with_disabled_standalone_mode[EOFError]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_abort_exceptions_with_disabled_standalone_mode[KeyboardInterrupt]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_unknown_command",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_suggest_possible_commands[pause-Did you mean 'push'?]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_suggest_possible_commands[decline-(Did you mean one of: 'declare', 'refine'?)]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_chain.py::test_basic_chaining",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_chain.py::test_chaining_help[args0-COMMAND1 [ARGS]... [COMMAND2 [ARGS]...]...]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_chain.py::test_chaining_help[args1-ROOT HELP]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_chain.py::test_chaining_help[args2-SDIST HELP]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_chain.py::test_chaining_help[args3-BDIST HELP]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_chain.py::test_chaining_help[args4-SDIST HELP]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_chain.py::test_chaining_with_options",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_chain.py::test_no_command_result_callback[False-1]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_chain.py::test_no_command_result_callback[True-[]]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_chain.py::test_chaining_with_arguments",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_chain.py::test_pipeline[args0-foo\\nbar-expect0]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_chain.py::test_pipeline[args1-foo \\n bar-expect1]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_chain.py::test_pipeline[args2-foo \\n bar-expect2]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_chain.py::test_args_and_chain",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_chain.py::test_group_arg_behavior",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_chain.py::test_group_chaining",
+              "status": "skip",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_task_foundry.py::test_primary_behavior",
+              "status": "pass",
+              "suite": "feature"
+            },
+            {
+              "id": "tests/test_task_foundry.py::test_edge_case",
+              "status": "pass",
+              "suite": "feature"
+            }
+          ],
+          "logs": "[regression]\n........................................................................ [ 60%]\n...............................................x                         [100%]\n119 passed, 1 xfailed in 0.16s\n\n[feature]\n..                                                                       [100%]\n2 passed in 0.01s",
+          "durationMs": 534
+        },
+        "mistake": {
+          "variant": "mistake",
+          "tests": [
+            {
+              "id": "tests/test_commands.py::test_other_command_invoke",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_other_command_forward",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_forwarded_params_consistency",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_auto_shorthelp",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_command_no_args_is_help",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_default_maps",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_group_with_args[args0-2-Error: Missing command.]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_group_with_args[args1-0-Show this message and exit.]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_group_with_args[args2-0-obj=obj1\\nmove\\n]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_group_with_args[args3-2-Show this message and exit.]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_custom_parser",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_object_propagation",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params0-42]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params1-15]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params2-expected2]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params3-None]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params4-None]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params5-False]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params6-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params7-3.14]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params8-expected8]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params9-expected9]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params10-None]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params11-b]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params12-/tmp]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params13-False]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params14-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params15-0]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params16-secret]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_invoked_subcommand",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_subcommand_metavar_marks_optional[False-False-COMMAND [ARGS]...]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_subcommand_metavar_marks_optional[False-True-[COMMAND] [ARGS]...]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_subcommand_metavar_marks_optional[True-False-COMMAND1 [ARGS]... [COMMAND2 [ARGS]...]...]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_subcommand_metavar_marks_optional[True-True-[COMMAND1] [ARGS]... [COMMAND2 [ARGS]...]...]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_aliased_command_canonical_name",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_group_add_command_name",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order0-declaration_order0-expected_order0]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order1-declaration_order1-expected_order1]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order2-declaration_order2-expected_order2]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order3-declaration_order3-expected_order3]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order4-declaration_order4-expected_order4]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order5-declaration_order5-expected_order5]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order6-declaration_order6-expected_order6]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order7-declaration_order7-expected_order7]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order8-declaration_order8-expected_order8]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order9-declaration_order9-expected_order9]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order10-declaration_order10-expected_order10]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order11-declaration_order11-expected_order11]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order12-declaration_order12-expected_order12]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order13-declaration_order13-expected_order13]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order14-declaration_order14-expected_order14]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order15-declaration_order15-expected_order15]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order16-declaration_order16-expected_order16]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order17-declaration_order17-expected_order17]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order18-declaration_order18-expected_order18]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order19-declaration_order19-expected_order19]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order20-declaration_order20-expected_order20]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order21-declaration_order21-expected_order21]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order22-declaration_order22-expected_order22]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order23-declaration_order23-expected_order23]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order24-declaration_order24-expected_order24]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order25-declaration_order25-expected_order25]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order26-declaration_order26-expected_order26]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order27-declaration_order27-expected_order27]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order28-declaration_order28-expected_order28]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order29-declaration_order29-expected_order29]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order30-declaration_order30-expected_order30]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order31-declaration_order31-expected_order31]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order32-declaration_order32-expected_order32]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_iter_params_for_processing[invocation_order33-declaration_order33-expected_order33]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_get_help_option_names[default]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_get_help_option_names[order-short-long]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_get_help_option_names[order-long-short]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_get_help_option_names[order-three]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_get_help_option_names[order-three-shuffled]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_get_help_option_names[dedupe-adjacent]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_get_help_option_names[dedupe-spread]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_get_help_option_names[conflict-long]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_get_help_option_names[conflict-short]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_get_help_option_names[conflict-flag-on]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_get_help_option_names[conflict-flag-off]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_get_help_option_names[all-removed]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_get_help_option_names[dedupe-and-conflict]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_help_param_priority",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_unprocessed_options",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_deprecated_in_help_messages[True-CLI HELP]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_deprecated_in_help_messages[True-None]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_deprecated_in_help_messages[USE OTHER COMMAND INSTEAD-CLI HELP]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_deprecated_in_help_messages[USE OTHER COMMAND INSTEAD-None]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_deprecated_empty_help_no_leading_space[-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_deprecated_empty_help_no_leading_space[-USE OTHER COMMAND INSTEAD]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_deprecated_empty_help_no_leading_space[None-True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_deprecated_empty_help_no_leading_space[None-USE OTHER COMMAND INSTEAD]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_deprecated_help_text_is_not_translated",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_deprecated_in_invocation[True]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_deprecated_in_invocation[USE OTHER COMMAND INSTEAD]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_command_parse_args_collects_option_prefixes",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_group_parse_args_collects_base_option_prefixes",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_group_invoke_collects_used_option_prefixes",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_abort_exceptions_with_disabled_standalone_mode[EOFError]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_abort_exceptions_with_disabled_standalone_mode[KeyboardInterrupt]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_unknown_command",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_suggest_possible_commands[pause-Did you mean 'push'?]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_commands.py::test_suggest_possible_commands[decline-(Did you mean one of: 'declare', 'refine'?)]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_chain.py::test_basic_chaining",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_chain.py::test_chaining_help[args0-COMMAND1 [ARGS]... [COMMAND2 [ARGS]...]...]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_chain.py::test_chaining_help[args1-ROOT HELP]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_chain.py::test_chaining_help[args2-SDIST HELP]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_chain.py::test_chaining_help[args3-BDIST HELP]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_chain.py::test_chaining_help[args4-SDIST HELP]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_chain.py::test_chaining_with_options",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_chain.py::test_no_command_result_callback[False-1]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_chain.py::test_no_command_result_callback[True-[]]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_chain.py::test_chaining_with_arguments",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_chain.py::test_pipeline[args0-foo\\nbar-expect0]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_chain.py::test_pipeline[args1-foo \\n bar-expect1]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_chain.py::test_pipeline[args2-foo \\n bar-expect2]",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_chain.py::test_args_and_chain",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_chain.py::test_group_arg_behavior",
+              "status": "pass",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_chain.py::test_group_chaining",
+              "status": "skip",
+              "suite": "regression"
+            },
+            {
+              "id": "tests/test_task_foundry.py::test_primary_behavior",
+              "status": "pass",
+              "suite": "feature"
+            },
+            {
+              "id": "tests/test_task_foundry.py::test_edge_case",
+              "status": "fail",
+              "message": "AssertionError: FOUNDRY {\"expected\": [[\"greet\"], [\"hi\", \"greet\", \"later\", \"bad token\"]], \"actual\": [[\"greet\", \"hi\"], [\"hi\", \"greet\", \"later\", \"bad token\"]]}",
+              "expected": [
+                [
+                  "greet"
+                ],
+                [
+                  "hi",
+                  "greet",
+                  "later",
+                  "bad token"
+                ]
+              ],
+              "actual": [
+                [
+                  "greet",
+                  "hi"
+                ],
+                [
+                  "hi",
+                  "greet",
+                  "later",
+                  "bad token"
+                ]
+              ],
+              "suite": "feature"
+            }
+          ],
+          "logs": "[regression]\n........................................................................ [ 60%]\n...............................................x                         [100%]\n119 passed, 1 xfailed in 0.16s\n\n[feature]\n.F                                                                       [100%]\n=================================== FAILURES ===================================\n________________________________ test_edge_case ________________________________\ntests/test_task_foundry.py:43: in test_edge_case\n    check(actual, [[\"greet\"], [\"hi\", \"greet\", \"later\", \"bad token\"]])\ntests/test_task_foundry.py:50: in check\n    raise AssertionError(\"FOUNDRY \" + detail)\nE   AssertionError: FOUNDRY {\"expected\": [[\"greet\"], [\"hi\", \"greet\", \"later\", \"bad token\"]], \"actual\": [[\"greet\", \"hi\"], [\"hi\", \"greet\", \"later\", \"bad token\"]]}\n=========================== short test summary info ============================\nFAILED tests/test_task_foundry.py::test_edge_case - AssertionError: FOUNDRY {...\n1 failed, 1 passed in 0.02s",
+          "durationMs": 542
+        }
+      },
+      "usage": [],
+      "task": {
+        "title": "Register command aliases without duplicate help entries",
+        "summary": "Give command groups alternate command tokens while keeping the canonical command list clear.",
+        "requirements": [
+          {
+            "id": "REQ-01",
+            "title": "Route alternate tokens to the registered command",
+            "description": "Add Group.add_alias(alias, command_name). The alias must be a non-empty string without whitespace. The target must be a directly registered command name. Invoking the alias forwards arguments to that command. A command registered under the same token later takes precedence.",
+            "kind": "behavior"
+          },
+          {
+            "id": "REQ-02",
+            "title": "Protect command listings and existing names",
+            "description": "Keep aliases out of Group.list_commands and standard group help. Raise ValueError for an alias that matches an existing command or alias, an invalid alias token, or a target that is not a directly registered command name.",
+            "kind": "edge"
+          }
+        ],
+        "checks": [
+          {
+            "name": "test_primary_behavior",
+            "title": "Route alternate tokens to the registered command",
+            "requirement": "REQ-01",
+            "baseline": "fail"
+          },
+          {
+            "name": "test_edge_case",
+            "title": "Protect command listings and existing names",
+            "requirement": "REQ-02",
+            "baseline": "fail"
+          }
+        ],
+        "target": "test_edge_case",
+        "corrections": [],
+        "patches": {
+          "tests": "diff --git a/tests/test_task_foundry.py b/tests/test_task_foundry.py\nnew file mode 100644\nindex 0000000..2a8e098\n--- /dev/null\n+++ b/tests/test_task_foundry.py\n@@ -0,0 +1,50 @@\n+import click\n+from click.testing import CliRunner\n+\n+\n+def group():\n+    @click.group()\n+    def cli():\n+        pass\n+\n+    @cli.command()\n+    @click.argument(\"name\")\n+    def greet(name):\n+        click.echo(f\"Hello, {name}!\")\n+\n+    return cli\n+\n+\n+def test_primary_behavior():\n+    cli = group()\n+    add_alias = getattr(cli, \"add_alias\", None)\n+    actual = \"add_alias is unavailable\"\n+    if add_alias:\n+        add_alias(\"hi\", \"greet\")\n+        result = CliRunner().invoke(cli, [\"hi\", \"Ada\"])\n+        actual = [result.exit_code, result.stdout]\n+    check(actual, [0, \"Hello, Ada!\\n\"])\n+\n+\n+def test_edge_case():\n+    cli = group()\n+    add_alias = getattr(cli, \"add_alias\", None)\n+    actual = \"add_alias is unavailable\"\n+    if add_alias:\n+        add_alias(\"hi\", \"greet\")\n+        rejected = []\n+        for alias, target in [(\"hi\", \"greet\"), (\"greet\", \"greet\"), (\"later\", \"missing\"), (\"bad token\", \"greet\")]:\n+            try:\n+                add_alias(alias, target)\n+            except ValueError:\n+                rejected.append(alias)\n+        with click.Context(cli) as ctx:\n+            actual = [cli.list_commands(ctx), rejected]\n+    check(actual, [[\"greet\"], [\"hi\", \"greet\", \"later\", \"bad token\"]])\n+\n+import json\n+\n+def check(actual, expected):\n+    if actual != expected:\n+        detail = json.dumps({\"expected\": expected, \"actual\": actual}, default=repr)\n+        raise AssertionError(\"FOUNDRY \" + detail)\n",
+          "reference": "diff --git a/src/click/core.py b/src/click/core.py\nindex e4b6b57..98ae69b 100644\n--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1749,6 +1749,7 @@ class Group(Command):\n \n         #: The registered subcommands by their exported names.\n         self.commands = commands\n+        self._command_aliases: dict[str, str] = {}\n \n         if no_args_is_help is None:\n             no_args_is_help = not invoke_without_command\n@@ -1956,11 +1957,23 @@ class Group(Command):\n \n         return decorator\n \n+    def add_alias(self, alias: str, command_name: str) -> None:\n+        \"\"\"Register an alternate spelling for a directly registered command.\"\"\"\n+        if not alias or any(char.isspace() for char in alias):\n+            raise ValueError(\"An alias must be a non-empty command token.\")\n+        if command_name not in self.commands:\n+            raise ValueError(f\"Unknown registered command {command_name!r}.\")\n+        if alias in self.commands or alias in self._command_aliases:\n+            raise ValueError(f\"Command name or alias {alias!r} is already registered.\")\n+        self._command_aliases[alias] = command_name\n+\n     def get_command(self, ctx: Context, cmd_name: str) -> Command | None:\n         \"\"\"Given a context and a command name, this returns a :class:`Command`\n         object if it exists or returns ``None``.\n         \"\"\"\n-        return self.commands.get(cmd_name)\n+        return self.commands.get(cmd_name) or self.commands.get(\n+            self._command_aliases.get(cmd_name, cmd_name)\n+        )\n \n     def list_commands(self, ctx: Context) -> list[str]:\n         \"\"\"Returns a list of subcommand names in the order they should appear.\"\"\"\n",
+          "mistake": "diff --git a/src/click/core.py b/src/click/core.py\nindex e4b6b57..85a10aa 100644\n--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1749,6 +1749,7 @@ class Group(Command):\n \n         #: The registered subcommands by their exported names.\n         self.commands = commands\n+        self._command_aliases: dict[str, str] = {}\n \n         if no_args_is_help is None:\n             no_args_is_help = not invoke_without_command\n@@ -1956,11 +1957,24 @@ class Group(Command):\n \n         return decorator\n \n+    def add_alias(self, alias: str, command_name: str) -> None:\n+        \"\"\"Register an alternate spelling for a directly registered command.\"\"\"\n+        if not alias or any(char.isspace() for char in alias):\n+            raise ValueError(\"An alias must be a non-empty command token.\")\n+        if command_name not in self.commands:\n+            raise ValueError(f\"Unknown registered command {command_name!r}.\")\n+        if alias in self.commands or alias in self._command_aliases:\n+            raise ValueError(f\"Command name or alias {alias!r} is already registered.\")\n+        self._command_aliases[alias] = command_name\n+        self.commands[alias] = self.commands[command_name]\n+\n     def get_command(self, ctx: Context, cmd_name: str) -> Command | None:\n         \"\"\"Given a context and a command name, this returns a :class:`Command`\n         object if it exists or returns ``None``.\n         \"\"\"\n-        return self.commands.get(cmd_name)\n+        return self.commands.get(cmd_name) or self.commands.get(\n+            self._command_aliases.get(cmd_name, cmd_name)\n+        )\n \n     def list_commands(self, ctx: Context) -> list[str]:\n         \"\"\"Returns a list of subcommand names in the order they should appear.\"\"\"\n"
+        }
+      }
+    }
+  ],
+  "createdAt": "2026-12-06T11:13:14.841Z",
+  "updatedAt": "2026-12-06T11:13:16.540Z"
+}

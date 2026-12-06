@@ -3,7 +3,7 @@
 .env*
 node_modules/
 dist/
-docs/
+docs/media/
 generated_tasks/
 evidence/*.mp4
 evidence/*.png

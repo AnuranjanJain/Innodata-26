@@ -1,0 +1,56 @@
+diff --git a/tests/test_task_foundry.py b/tests/test_task_foundry.py
+new file mode 100644
+index 0000000..2a8e098
+--- /dev/null
++++ b/tests/test_task_foundry.py
+@@ -0,0 +1,50 @@
++import click
++from click.testing import CliRunner
++
++
++def group():
++    @click.group()
++    def cli():
++        pass
++
++    @cli.command()
++    @click.argument("name")
++    def greet(name):
++        click.echo(f"Hello, {name}!")
++
++    return cli
++
++
++def test_primary_behavior():
++    cli = group()
++    add_alias = getattr(cli, "add_alias", None)
++    actual = "add_alias is unavailable"
++    if add_alias:
++        add_alias("hi", "greet")
++        result = CliRunner().invoke(cli, ["hi", "Ada"])
++        actual = [result.exit_code, result.stdout]
++    check(actual, [0, "Hello, Ada!\n"])
++
++
++def test_edge_case():
++    cli = group()
++    add_alias = getattr(cli, "add_alias", None)
++    actual = "add_alias is unavailable"
++    if add_alias:
++        add_alias("hi", "greet")
++        rejected = []
++        for alias, target in [("hi", "greet"), ("greet", "greet"), ("later", "missing"), ("bad token", "greet")]:
++            try:
++                add_alias(alias, target)
++            except ValueError:
++                rejected.append(alias)
++        with click.Context(cli) as ctx:
++            actual = [cli.list_commands(ctx), rejected]
++    check(actual, [["greet"], ["hi", "greet", "later", "bad token"]])
++
++import json
++
++def check(actual, expected):
++    if actual != expected:
++        detail = json.dumps({"expected": expected, "actual": actual}, default=repr)
++        raise AssertionError("FOUNDRY " + detail)

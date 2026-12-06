@@ -15,6 +15,17 @@ try {
   const samples = await bundledRuns();
   assert(samples.length > 0, "No bundled samples");
   const interpreter = await requireCommand(adapter.python, ["-c", "import sys; print(sys.executable)"], { cwd: root });
+  if (process.argv.includes("--baseline")) {
+    await checkout(async (cwd) => {
+      const baseline = await requireCommand(adapter.python, ["-m", "pytest", "-q"], {
+        cwd, timeout: 120_000, env: {
+          ...adapter.gitEnv, HOME: cwd, TERM: "xterm-256color",
+          PYTHONPATH: join(cwd, "src"), PYTEST_DISABLE_PLUGIN_AUTOLOAD: "1",
+        },
+      });
+      console.log(`Upstream suite at ${adapter.commit}\n${baseline}`);
+    });
+  }
   for (const original of samples) {
     const replay = newRun(original.input, "replay");
     replay.model = original.model;

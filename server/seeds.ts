@@ -8,6 +8,8 @@ export const sampleInputs: Record<Pattern, string> = {
   rule: "Allow Click choices to ignore surrounding whitespace when explicitly enabled.",
   transition: "Temporarily replace a context object and restore it on scope exit.",
   view: "Expose the captured mixed output as lines while preserving interior empty lines.",
+  aliases: "Register exact command aliases without listing duplicate commands in help.",
+  provenance: "Return resolved context parameters selected by their source.",
 };
 
 function seed(title: string, summary: string, requirements: [string, string][], tests: string,
@@ -178,7 +180,138 @@ def test_edge_case():
     [{ before: anchor, after: implementation.replace(`self.${property}.splitlines()`, `[line for line in self.${property}.splitlines() if line]`) + anchor }]);
 }
 
+function aliases(): Seed {
+  const constructor = "        self.commands = commands";
+  const lookup = "        return self.commands.get(cmd_name)";
+  const lookupMethod = '    def get_command(self, ctx: Context, cmd_name: str) -> Command | None:\n        """Given a context and a command name,';
+  const registration = `    def add_alias(self, alias: str, command_name: str) -> None:
+        """Register an alternate spelling for a directly registered command."""
+        if not alias or any(char.isspace() for char in alias):
+            raise ValueError("An alias must be a non-empty command token.")
+        if command_name not in self.commands:
+            raise ValueError(f"Unknown registered command {command_name!r}.")
+        if alias in self.commands or alias in self._command_aliases:
+            raise ValueError(f"Command name or alias {alias!r} is already registered.")
+        self._command_aliases[alias] = command_name
+
+`;
+  const edits = [
+    { before: constructor, after: constructor + "\n        self._command_aliases: dict[str, str] = {}" },
+    { before: lookupMethod, after: registration + lookupMethod },
+    { before: lookup, after: lookup + " or self.commands.get(\n            self._command_aliases.get(cmd_name, cmd_name)\n        )" },
+  ];
+  return seed("Register command aliases without duplicate help entries",
+    "Give command groups alternate command tokens while keeping the canonical command list clear.",
+    [
+      ["Route alternate tokens to the registered command", "Add Group.add_alias(alias, command_name). The alias must be a non-empty string without whitespace. The target must be a directly registered command name. Invoking the alias forwards arguments to that command. A command registered under the same token later takes precedence."],
+      ["Protect command listings and existing names", "Keep aliases out of Group.list_commands and standard group help. Raise ValueError for an alias that matches an existing command or alias, an invalid alias token, or a target that is not a directly registered command name."],
+    ], `import click
+from click.testing import CliRunner
+
+
+def group():
+    @click.group()
+    def cli():
+        pass
+
+    @cli.command()
+    @click.argument("name")
+    def greet(name):
+        click.echo(f"Hello, {name}!")
+
+    return cli
+
+
+def test_primary_behavior():
+    cli = group()
+    add_alias = getattr(cli, "add_alias", None)
+    actual = "add_alias is unavailable"
+    if add_alias:
+        add_alias("hi", "greet")
+        result = CliRunner().invoke(cli, ["hi", "Ada"])
+        actual = [result.exit_code, result.stdout]
+    check(actual, [0, "Hello, Ada!\\n"])
+
+
+def test_edge_case():
+    cli = group()
+    add_alias = getattr(cli, "add_alias", None)
+    actual = "add_alias is unavailable"
+    if add_alias:
+        add_alias("hi", "greet")
+        rejected = []
+        for alias, target in [("hi", "greet"), ("greet", "greet"), ("later", "missing"), ("bad token", "greet")]:
+            try:
+                add_alias(alias, target)
+            except ValueError:
+                rejected.append(alias)
+        with click.Context(cli) as ctx:
+            actual = [cli.list_commands(ctx), rejected]
+    check(actual, [["greet"], ["hi", "greet", "later", "bad token"]])
+`, edits, edits.map((edit, index) => index === 1
+      ? { ...edit, after: edit.after.replace("        self._command_aliases[alias] = command_name\n",
+        "        self._command_aliases[alias] = command_name\n        self.commands[alias] = self.commands[command_name]\n") }
+      : edit));
+}
+
+function provenance(): Seed {
+  const anchor = "        return self._parameter_source.get(name)";
+  const method = `
+
+    def get_params_by_source(self, source: ParameterSource) -> dict[str, t.Any]:
+        """Return resolved parameters whose recorded source matches source."""
+        return {
+            name: value
+            for name, value in self.params.items()
+            if self.get_parameter_source(name) is source
+        }`;
+  return seed("Inspect resolved parameters by source",
+    "Let commands distinguish values that users supplied from values Click chose.",
+    [
+      ["Select only resolved parameters from the requested source", "Add Context.get_params_by_source(source), where source is a click.core.ParameterSource. Return a fresh dictionary using the original parameter names and values from ctx.params whose recorded source matches. Exclude keys with no recorded source and return an empty dictionary when none match."],
+      ["Keep resolved false, zero, and None values", "Use a parameter's recorded source even when its value is False, 0, or None. Updating the returned dictionary must leave the context's parameter dictionary intact."],
+    ], `import click
+from click.core import ParameterSource
+from click.testing import CliRunner
+
+
+@click.command()
+@click.option("--count", type=int, default=7)
+@click.option("--verbose/--no-verbose", default=True)
+@click.option("--label", default=None)
+@click.pass_context
+def inspect_sources(ctx, count, verbose, label):
+    select = getattr(ctx, "get_params_by_source", None)
+    if select is None:
+        return "get_params_by_source is unavailable"
+
+    cli = select(ParameterSource.COMMANDLINE)
+    defaults = select(ParameterSource.DEFAULT)
+    cli["probe"] = "snapshot"
+    return [select(ParameterSource.COMMANDLINE), defaults, select(ParameterSource.PROMPT), "probe" in ctx.params]
+
+
+def test_primary_behavior():
+    result = CliRunner().invoke(inspect_sources, ["--count", "5", "--label", "ok"], standalone_mode=False)
+    check(result.return_value, [{"count": 5, "label": "ok"}, {"verbose": True}, {}, False])
+
+
+def test_edge_case():
+    result = CliRunner().invoke(inspect_sources, ["--count", "0", "--no-verbose"], standalone_mode=False)
+    check(result.return_value, [{"count": 0, "verbose": False}, {"label": None}, {}, False])
+`, [{ before: anchor, after: anchor + method }],
+    [{ before: anchor, after: anchor + method.replace("if self.get_parameter_source", "if value and self.get_parameter_source") }]);
+}
+
 export function seedFor(input: Input, sample: boolean) {
+  if (input.pattern === "aliases") {
+    if (!sample && !/\balias(?:es)?\b/i.test(input.intent)) throw new Error("Guided command routing supports command aliases.");
+    return aliases();
+  }
+  if (input.pattern === "provenance") {
+    if (!sample && !/\b(sources?|provenance)\b/i.test(input.intent)) throw new Error("Guided introspection supports parameter sources.");
+    return provenance();
+  }
   if (!sample && !/\b(trim|whitespace)\b/i.test(input.intent) && input.pattern === "rule") {
     throw new Error("Guided mode supports whitespace trimming for Choice. Configure a model for other rule intents.");
   }

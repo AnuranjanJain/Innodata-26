@@ -12,6 +12,8 @@ const areas = {
   rule: { source: "src/click/types.py", regressions: ["tests/test_types/test_Choice.py", "tests/test_basic.py"], start: "class Choice(", end: "\nclass " },
   transition: { source: "src/click/core.py", regressions: ["tests/test_context.py"], start: "    def scope(", end: "\n    def find_root(" },
   view: { source: "src/click/testing.py", regressions: ["tests/test_testing.py"], start: "class Result:", end: "\nclass CliRunner:" },
+  aliases: { source: "src/click/core.py", regressions: ["tests/test_commands.py", "tests/test_chain.py"], start: "class Group(Command):", end: "\nclass CommandCollection(" },
+  provenance: { source: "src/click/core.py", regressions: ["tests/test_context.py", "tests/test_defaults.py"], start: "    def set_parameter_source(", end: "\nclass Command:" },
 } satisfies Record<Pattern, { source: string; regressions: string[]; start: string; end: string }>;
 
 const repository = "pallets/click";

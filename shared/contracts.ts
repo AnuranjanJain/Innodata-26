@@ -2,6 +2,8 @@ export const patterns = {
   rule: { label: "Add a rule", area: "Choice conversion and token normalization" },
   transition: { label: "Add a state transition", area: "Context scopes and lifecycle" },
   view: { label: "Add a derived view", area: "CliRunner result streams" },
+  aliases: { label: "Add command routing", area: "Group lookup and command listing" },
+  provenance: { label: "Add parameter introspection", area: "Context values and parameter sources" },
 } as const;
 
 export type Pattern = keyof typeof patterns;

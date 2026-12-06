@@ -38,13 +38,15 @@ const setupCommands = [
   "mkdir -p .foundry",
   "git clone --depth 1 --branch 8.5.1 https://github.com/pallets/click.git .foundry/click",
   "python3.12 -m venv .venv",
-  ".venv/bin/python -m pip install -r harness/requirements.txt",
+  ".venv/bin/python -m pip install -r harness/requirements.txt -e .foundry/click",
   "npm run dev",
 ].join("\n");
 const prompts: Record<Pattern, string> = {
   rule: "Allow Choice to trim whitespace before matching.",
   transition: "Temporarily replace a context object in a scope.",
   view: "Expose captured stderr as lines, preserving empty lines.",
+  aliases: "Add an exact command alias without adding a second command to help.",
+  provenance: "Expose resolved parameters grouped by their Click parameter source.",
 };
 
 function readLocation(): Location {

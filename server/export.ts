@@ -66,6 +66,7 @@ reward = 0.0
 RUN git init && git remote add origin ${adapter.remote} \\
     && git fetch --depth 1 origin ${run.commit} && git checkout --detach FETCH_HEAD \\
     && test "$(git rev-parse HEAD)" = "${run.commit}"
+RUN pip install --no-cache-dir -e .
 ENV PYTHONPATH=/app/src
 `,
   };

@@ -1,0 +1,19 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..e6373d6 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -956,6 +956,14 @@ class Context:
+         """
+         return self._parameter_source.get(name)
+ 
++    def get_params_by_source(self, source: ParameterSource) -> dict[str, t.Any]:
++        """Return resolved parameters whose recorded source matches source."""
++        return {
++            name: value
++            for name, value in self.params.items()
++            if self.get_parameter_source(name) is source
++        }
++
+ 
+ class Command:
+     """Commands are the basic building block of command line interfaces in

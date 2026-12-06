@@ -1,0 +1,25 @@
+[metadata]
+name = "pallets__click-register-command-aliases-without-duplicate-help-afe76453"
+instance_id = "pallets__click-register-command-aliases-without-duplicate-help-afe76453"
+task = "swe-feature-implementation"
+source_repo = "pallets/click"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+license = "BSD-3-Clause"
+programming_language = "python"
+
+[environment]
+docker_image = ""
+network_mode = "no-network"
+
+[agent]
+timeout_sec = 3600.0
+
+[verifier]
+environment_mode = "shared"
+timeout_sec = 3600.0
+
+[rollout_baseline.oracle]
+reward = 1.0
+
+[rollout_baseline.nop]
+reward = 0.0
